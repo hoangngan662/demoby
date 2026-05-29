@@ -1,0 +1,4124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BE[X]YOND — Projects Hub · Cường Bạch 26th Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Beautique Display Condensed';
+  src: url('assets/BeautiqueDisplayCondensed-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-0: #000;
+  --bg-1: #0a0205;
+  --bg-2: #14040a;
+  --bg-card: #0a0508;
+  --text: #f5f0ec;
+  --text-dim: rgba(245, 240, 236, 0.55);
+  --text-faint: rgba(245, 240, 236, 0.3);
+  --rose: #ff5a6a;
+  --rose-deep: #d63848;
+  --rose-bright: #ff8a92;
+  --rose-soft: #ffc0c8;
+  --silver: #e0dcd8;
+  --line: rgba(245, 240, 236, 0.08);
+  --line-strong: rgba(245, 240, 236, 0.14);
+  --libra: 'Libra Serif Modern', 'Libra Serif', 'Cormorant Garamond', serif;
+  --condensed: 'Beautique Display Condensed', 'Cormorant Garamond', serif;
+  --display: 'Cinzel', serif;
+  --serif: 'Cormorant Garamond', serif;
+  --sans: 'Inter', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: var(--serif);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.92), rgba(0,0,0,0.5));
+  border-bottom: 1px solid var(--line);
+}
+nav .logo {
+  display: flex;
+  align-items: center;
+  width: 140px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+}
+nav .logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+nav .logo:hover { opacity: 0.82; }
+nav .nav-right {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+nav .nav-link {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color .3s;
+}
+nav .nav-link:hover { color: var(--rose-soft); }
+nav .nav-cta {
+  padding: 10px 22px;
+  border: 1px solid var(--rose);
+  background: rgba(255,90,106,0.1);
+  color: var(--rose-soft);
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all .3s;
+}
+nav .nav-cta:hover { background: rgba(255,90,106,0.2); color: #fff; }
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  nav .nav-right { margin-left: auto; min-width: 0; }
+  nav .nav-link { display: none; }
+  nav .nav-cta { max-width: 128px; padding: 8px 14px; font-size: 9px; letter-spacing: 0.2em; overflow: hidden; white-space: nowrap; }
+}
+
+/* ===== INTRO ===== */
+.intro {
+  --text: #f5f3f0;
+  --text-dim: rgba(245, 243, 240, 0.55);
+  --text-faint: rgba(245, 243, 240, 0.3);
+  --rose: #ff8a8a;
+  --rose-deep: #ff6c6c;
+  --rose-soft: #ffc6c6;
+  --silver: #d9d6d2;
+  --line: rgba(245, 243, 240, 0.08);
+  position: relative;
+  min-height: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 104px 24px 34px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(10,4,8,0.85) 0%, rgba(0,0,0,0.95) 70%);
+  backdrop-filter: blur(6px);
+  transition: opacity .8s ease, visibility .8s ease;
+}
+.intro.hidden { display: none; opacity: 0; visibility: hidden; pointer-events: none; }
+.intro-anchor { scroll-margin-top: 90px; }
+.intro-logo {
+  display: block;
+  width: min(640px, calc(100vw - 48px));
+  max-height: 21vh;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+.intro-tag {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+.intro-tag::before, .intro-tag::after {
+  content: '—';
+  margin: 0 14px;
+  color: var(--rose);
+}
+.intro h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(38px, 8vw, 92px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 20px;
+  background: linear-gradient(180deg, #fff 0%, #f0ecea 30%, #c8c4c0 70%, #888581 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 60px rgba(255,180,180,0.3);
+}
+.intro h1 .b {
+  background: linear-gradient(180deg, #ffb0b0 0%, #ff6c6c 60%, #c44545 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: italic;
+}
+.intro p.sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(18px, 2.6vw, 28px);
+  color: var(--silver);
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+}
+.intro p.desc {
+  font-family: var(--serif);
+  font-size: clamp(15px, 1.7vw, 18px);
+  color: var(--text-dim);
+  max-width: 760px;
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.hero-stat-num {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 44px);
+  background: linear-gradient(180deg, #fff 0%, #ff8a92 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.hero-stat-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+@media (max-width: 640px) {
+  .intro {
+    padding: 88px 16px 30px;
+  }
+  .intro-logo {
+    width: min(400px, calc(100vw - 32px));
+    max-height: 18vh;
+  }
+  .intro p.sub {
+    margin-bottom: 12px;
+  }
+  .intro p.desc {
+    max-width: min(560px, calc(100vw - 32px));
+    margin-bottom: 18px;
+  }
+}
+@media (max-height: 820px) {
+  .intro {
+    padding-top: 90px;
+    padding-bottom: 28px;
+  }
+  .intro-logo {
+    max-height: 18vh;
+    margin-bottom: 8px;
+  }
+  .intro p.sub {
+    margin-bottom: 10px;
+  }
+  .intro p.desc {
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+}
+
+/* ===== TOOLBAR (search + filters) ===== */
+.toolbar {
+  position: sticky;
+  top: 60px;
+  z-index: 50;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 44px;
+}
+.toolbar-row {
+  display: flex;
+  gap: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.search-wrap {
+  flex: 1;
+  min-width: 240px;
+  position: relative;
+}
+.search-wrap input {
+  width: 100%;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 14px;
+  padding: 12px 112px 12px 42px;
+  outline: none;
+  transition: all .3s;
+}
+.search-wrap input:focus {
+  border-color: var(--rose);
+  background: rgba(255,90,106,0.04);
+}
+.search-wrap::before {
+  content: '⌕';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-faint);
+  font-size: 18px;
+}
+.filter-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 96px;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: rgba(255,255,255,0.02);
+  color: var(--text-dim);
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .3s;
+}
+.filter-toggle:hover,
+.filter-toggle.active {
+  border-color: rgba(255,90,106,0.5);
+  background: rgba(255,90,106,0.12);
+  color: var(--rose-soft);
+}
+.filter-panel {
+  display: none;
+  max-width: 1400px;
+  margin: 20px auto 0;
+  padding-top: 2px;
+}
+.filter-panel.show {
+  display: block;
+}
+.filter-panel .toolbar-row {
+  margin-top: 14px;
+}
+.filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .3s;
+  white-space: nowrap;
+}
+.filter-btn:hover {
+  border-color: rgba(255,90,106,0.4);
+  color: var(--rose-soft);
+}
+.filter-btn.active {
+  border-color: var(--rose);
+  background: rgba(255,90,106,0.12);
+  color: var(--rose-soft);
+}
+.filter-btn .count {
+  margin-left: 6px;
+  font-size: 9px;
+  color: var(--text-faint);
+}
+.filter-btn.active .count { color: var(--rose-soft); }
+
+.toolbar-meta {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-left: auto;
+}
+@media (max-width: 768px) {
+  .toolbar { padding: 14px 20px; top: 56px; }
+  .search-wrap input { padding-right: 92px; }
+  .filter-toggle { width: 80px; letter-spacing: 0.18em; }
+  .toolbar-meta { display: none; }
+  .view-toggle-group { gap: 4px; }
+  .view-toggle-btn { padding: 8px 10px; font-size: 11px; }
+}
+
+/* ===== VIEW TOGGLE ===== */
+.view-toggle-btn {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.02);
+  color: var(--text-dim);
+  font-family: var(--sans);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all .3s;
+  white-space: nowrap;
+  margin-left: 12px;
+}
+.view-toggle-btn:hover {
+  border-color: rgba(255,90,106,0.4);
+  color: var(--rose-soft);
+  background: rgba(255,90,106,0.08);
+}
+
+/* ===== GRID VIEW MODE ===== */
+.grid-view-shell {
+  width: 100%;
+  padding: 44px;
+  min-height: calc(100vh - 150px);
+  background: var(--bg-0);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0;
+  position: relative;
+}
+
+.projects-grid .grid-card {
+  display: block;
+  flex: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: all .3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.projects-grid .grid-card:hover {
+  transform: translateY(-8px);
+}
+
+.projects-grid .grid-card:hover .card {
+  border-color: rgba(255,90,106,0.5);
+  box-shadow: 0 16px 48px rgba(255,90,106,0.2);
+}
+
+.projects-grid .grid-card:hover .card-img img {
+  transform: scale(1.03);
+}
+
+.projects-grid .card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 400px;
+}
+
+.projects-grid .card-img {
+  aspect-ratio: 16/9;
+  min-height: 200px;
+  flex: 0 0 auto;
+}
+
+.projects-grid .card-body {
+  flex: 1;
+}
+
+.projects-grid .card-body {
+  flex: 1;
+}
+
+@media (max-width: 1200px) {
+  .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-view-shell {
+    padding: 20px;
+  }
+  .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-view-shell {
+    padding: 16px;
+  }
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .projects-grid .card-img {
+    min-height: 160px;
+  }
+}
+
+/* ===== PROJECT CAROUSEL ===== */
+main {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 0 80px;
+  overflow: hidden;
+}
+.carousel-shell {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255,90,106,0.18), transparent 34%),
+    radial-gradient(ellipse at center, rgba(18,4,10,0.9) 0%, rgba(0,0,0,0.96) 72%);
+  perspective: 1400px;
+}
+.carousel-shell::before,
+.carousel-shell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18vw;
+  z-index: 4;
+  pointer-events: none;
+}
+.carousel-shell::before {
+  left: 0;
+  background: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.72) 42%, transparent 100%);
+}
+.carousel-shell::after {
+  right: 0;
+  background: linear-gradient(270deg, #000 0%, rgba(0,0,0,0.72) 42%, transparent 100%);
+}
+.grid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: clamp(22px, 4vw, 72px);
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 58px max(18px, calc((100vw - min(760px, 72vw)) / 2)) 70px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(18px, calc((100vw - min(760px, 72vw)) / 2));
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  cursor: grab;
+  user-select: none;
+}
+.grid::-webkit-scrollbar { display: none; }
+.grid.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.grid.is-jumping {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.carousel-slide {
+  flex: 0 0 min(760px, 72vw);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  transition: opacity .45s ease, transform .45s ease, filter .45s ease;
+  transform: translateZ(0) scale(.82) rotateY(var(--tilt, 0deg));
+  opacity: .42;
+  filter: saturate(.72) brightness(.58);
+}
+.carousel-slide.is-active {
+  opacity: 1;
+  filter: saturate(1) brightness(1);
+  transform: translateZ(80px) scale(1) rotateY(0deg);
+}
+.hero-slide {
+  min-height: min(620px, calc(100vh - 170px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.carousel-hero {
+  width: 100%;
+  text-align: center;
+  padding: 0 22px;
+}
+.carousel-hero .intro-logo {
+  width: min(680px, 100%);
+  max-height: 23vh;
+  margin: 0 auto 14px;
+}
+.carousel-hero p.sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 34px);
+  color: var(--silver);
+  letter-spacing: 0.03em;
+  margin-bottom: 20px;
+}
+.carousel-hero p.desc {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.5vw, 20px);
+  color: var(--text-dim);
+  max-width: 820px;
+  line-height: 1.7;
+  margin: 0 auto 32px;
+}
+.carousel-hint {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  z-index: 5;
+  transform: translateX(-50%);
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+.carousel-hint::after {
+  content: '›';
+  display: block;
+  margin-top: 4px;
+  color: var(--rose-soft);
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all .5s ease;
+  position: relative;
+  min-height: min(650px, calc(100vh - 170px));
+  box-shadow: 0 34px 90px rgba(0,0,0,0.45);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rose) 0%, transparent 70%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .6s ease;
+  z-index: 5;
+}
+.card:hover {
+  border-color: rgba(255,90,106,0.35);
+  transform: translateY(-6px);
+}
+.carousel-slide.card:not(.is-active):hover {
+  transform: translateZ(0) translateY(-4px) scale(.86) rotateY(var(--tilt, 0deg));
+}
+.carousel-slide.card.is-active:hover {
+  transform: translateZ(96px) translateY(-6px) scale(1) rotateY(0deg);
+}
+.card:hover::before { transform: scaleX(1); }
+.card:hover .card-img img { transform: scale(1.02); }
+
+.card-img {
+  position: relative;
+  aspect-ratio: 16/11;
+  overflow: hidden;
+  background: #000;
+}
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform .8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.card-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+}
+.card-type {
+  position: absolute;
+  top: 14px; left: 14px;
+  z-index: 3;
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  padding: 5px 10px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,90,106,0.25);
+}
+.card-status {
+  position: absolute;
+  top: 14px; right: 14px;
+  z-index: 3;
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+}
+.card-status.live { color: #5be08a; border-color: rgba(91,224,138,0.35); }
+.card-status.active { color: var(--rose-bright); border-color: rgba(255,138,146,0.35); }
+.card-status.confirmed { color: #5bb8e0; border-color: rgba(91,184,224,0.35); }
+.card-status.pending { color: #ffd46b; border-color: rgba(255,212,107,0.35); }
+.card-status.done { color: var(--text-dim); border-color: var(--line); }
+
+.card-body {
+  padding: clamp(20px, 2.4vw, 30px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-title {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.3vw, 34px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+.card-by {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(14px, 1.2vw, 17px);
+  color: var(--text-faint);
+  margin-bottom: 14px;
+}
+.card-desc {
+  font-family: var(--serif);
+  font-size: clamp(15px, 1.25vw, 18px);
+  color: rgba(245,240,236,0.62);
+  line-height: 1.65;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.card-foot .region {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-foot .region::before {
+  content: '●';
+  color: var(--rose);
+  font-size: 8px;
+}
+@media (max-width: 768px) {
+  main { padding-bottom: 48px; }
+  .carousel-shell {
+    min-height: calc(100vh - 56px);
+    align-items: flex-start;
+  }
+  .grid {
+    gap: 18px;
+    padding-top: 42px;
+    padding-bottom: 58px;
+  }
+  .carousel-slide {
+    flex-basis: min(82vw, 420px);
+    transform: translateZ(0) scale(.88);
+  }
+  .hero-slide {
+    flex-basis: 92vw;
+  }
+  .hero-slide {
+    min-height: min(560px, calc(100vh - 150px));
+  }
+  .carousel-hero .intro-logo {
+    width: min(330px, calc(100vw - 72px));
+    max-height: 18vh;
+  }
+  .carousel-hero p.desc {
+    max-width: 92%;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(320px, 100%);
+    gap: 22px 18px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-stat-label {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+  }
+  .card {
+    min-height: min(610px, calc(100vh - 140px));
+  }
+.card-foot {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* ===== 3D HERO RING OVERRIDE ===== */
+#hero.carousel-shell {
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12), rgba(255,90,106,0.18) 16%, transparent 38%),
+    radial-gradient(circle at 78% 76%, rgba(255,90,106,0.08), transparent 34%),
+    radial-gradient(ellipse at center, rgba(18,4,10,0.9) 0%, rgba(0,0,0,0.96) 72%);
+  cursor: grab;
+  overflow: hidden;
+  isolation: isolate;
+}
+#hero.carousel-shell.is-dragging { cursor: grabbing; }
+#hero.carousel-shell::before {
+  top: 50%;
+  bottom: auto;
+  left: 50%;
+  width: min(44vw, 440px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.42), rgba(255,90,106,0.22) 28%, transparent 68%);
+  filter: blur(10px);
+  transform: translate(-50%, -50%);
+  animation: heroGlowPulse 5.5s ease-in-out infinite;
+}
+#hero.carousel-shell::after {
+  inset: 0;
+  width: auto;
+  z-index: 12;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.82), transparent 20%, transparent 80%, rgba(0,0,0,0.82)),
+    linear-gradient(180deg, rgba(0,0,0,0.7), transparent 22%, transparent 76%, rgba(0,0,0,0.86));
+}
+@keyframes heroGlowPulse {
+  0%, 100% { opacity: .48; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: .78; transform: translate(-50%, -50%) scale(1.12); }
+}
+#hero .hero-overlay {
+  position: absolute;
+  left: 50%;
+  top: clamp(74px, 9vh, 112px);
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  width: min(92vw, 860px);
+  height: auto;
+  padding: 0;
+  text-align: center;
+  text-shadow: 0 18px 60px rgba(0,0,0,0.95);
+  pointer-events: none;
+}
+#hero .hero-overlay .intro-logo {
+  position: static;
+  transform: none;
+  width: min(680px, 90vw);
+  max-height: min(16vh, 168px);
+  margin: 0;
+}
+#hero .hero-overlay p.sub {
+  position: static;
+  width: 100%;
+  margin: 0;
+  line-height: 1.05;
+}
+#hero .hero-overlay p.desc {
+  position: static;
+  width: min(820px, 92vw);
+  margin: 0;
+  line-height: 1.28;
+}
+#hero .hero-overlay .hero-stats {
+  position: static;
+  width: 100%;
+  margin: 0;
+  justify-content: center;
+  gap: 34px;
+}
+#hero .hero-overlay .hero-stat-num {
+  margin-bottom: 0;
+}
+#hero .grid {
+  position: absolute;
+  left: 50%;
+  top: 59%;
+  z-index: 8;
+  display: block;
+  width: var(--ring-card-w, 240px);
+  height: var(--ring-card-h, 330px);
+  padding: 0;
+  gap: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+  scroll-padding-inline: 0;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) translateZ(var(--ring-depth, -620px)) rotateX(-8deg) rotateY(var(--ring-rotation, 0deg)) scale(.88);
+  will-change: transform;
+  touch-action: none;
+  user-select: none;
+}
+#hero .carousel-slide {
+  position: absolute;
+  inset: 0;
+  width: var(--ring-card-w, 240px);
+  height: var(--ring-card-h, 330px);
+  min-height: var(--ring-card-h, 330px);
+  max-height: var(--ring-card-h, 330px);
+  flex: none;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  opacity: 1;
+  filter: saturate(.9) contrast(1.04);
+  transition: border-color .35s ease, box-shadow .35s ease, filter .35s ease;
+}
+#hero .carousel-slide.is-active {
+  filter: saturate(1.08) brightness(1.04) contrast(1.08);
+}
+#hero .carousel-slide.is-filter-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#hero .card {
+  display: flex;
+  flex-direction: column;
+  width: var(--ring-card-w, 240px);
+  height: var(--ring-card-h, 330px);
+  min-height: 0;
+  max-height: var(--ring-card-h, 330px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.52);
+  transition: border-color .4s ease, box-shadow .4s ease, filter .4s ease;
+}
+#hero .card:hover {
+  border-color: rgba(255,90,106,0.55);
+  box-shadow: 0 0 34px rgba(255,90,106,0.34), 0 34px 90px rgba(0,0,0,0.56);
+  transform: none;
+}
+#hero .card-img {
+  flex: 0 0 68%;
+  height: 68%;
+  min-height: 68%;
+  aspect-ratio: auto;
+}
+#hero .card-img img {
+  object-fit: cover;
+}
+#hero .card-body {
+  flex: 1 1 32%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 17px 18px;
+}
+#hero .card-title {
+  font-size: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#hero .card-by {
+  font-size: 13px;
+  margin-bottom: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#hero .card-desc,
+#hero .card-foot {
+  display: none;
+}
+#hero .card-type,
+#hero .card-status {
+  top: 12px;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  padding: 5px 9px;
+}
+#hero .card-type { left: 12px; }
+#hero .card-status { right: 12px; }
+#hero .carousel-hint {
+  bottom: 28px;
+  z-index: 20;
+}
+#hero .carousel-hint::after {
+  content: '';
+  width: 56px;
+  height: 1px;
+  margin: 9px auto 0;
+  background: linear-gradient(90deg, transparent, var(--rose-soft), transparent);
+  box-shadow: 0 0 12px rgba(255,90,106,0.45);
+}
+#hero.is-filtered {
+  align-items: center;
+  cursor: grab;
+}
+#hero.is-filtered .carousel-slide.is-filter-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.carousel-nav {
+  position: absolute;
+  bottom: 24px;
+  z-index: 22;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(0,0,0,0.45);
+  color: var(--text-dim);
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all .3s ease;
+}
+.carousel-nav:hover {
+  border-color: var(--rose);
+  color: var(--rose-soft);
+  box-shadow: 0 0 20px rgba(255,90,106,0.28);
+}
+.carousel-nav.prev { left: calc(50% - 190px); }
+.carousel-nav.next { right: calc(50% - 190px); }
+@media (max-width: 768px) {
+  #hero.carousel-shell {
+    align-items: center;
+    min-height: calc(100svh - 56px);
+  }
+  #hero .grid {
+    --ring-card-w: 168px;
+    --ring-card-h: 230px;
+    top: clamp(45%, 50svh, 54%);
+    z-index: 16;
+  }
+  #hero .hero-overlay {
+    top: 64px;
+    width: min(94vw, 520px);
+    height: auto;
+    transform: translateX(-50%);
+    z-index: 20;
+  }
+  #hero .hero-overlay .intro-logo {
+    width: min(520px, 96vw);
+    max-height: min(11vh, 102px);
+  }
+  #hero .hero-overlay p.sub {
+    font-size: clamp(20px, 5.4vw, 28px);
+    line-height: 1.12;
+  }
+  #hero .hero-overlay p.desc {
+    display: block;
+    width: min(92vw, 430px);
+    font-size: clamp(13px, 3.3vw, 15px);
+    line-height: clamp(1.28, 1.8svh, 1.45);
+    margin-top: clamp(2px, 0.7svh, 8px);
+  }
+  #hero .hero-overlay .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    width: min(94vw, 420px);
+    justify-items: center;
+    align-items: start;
+    margin-top: clamp(4px, 1svh, 10px);
+  }
+  #hero .hero-overlay .hero-stat-num {
+    font-size: clamp(27px, 7.4vw, 38px);
+    line-height: 0.95;
+  }
+  #hero .hero-overlay .hero-stat-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    margin-top: 2px;
+  }
+  #hero .card-title {
+    font-size: 16px;
+  }
+  #hero .card-by {
+    display: none;
+  }
+  #hero .card-body {
+    padding: 12px;
+  }
+  #hero .card-type,
+  #hero .card-status {
+    font-size: 7px;
+    letter-spacing: 0.12em;
+    padding: 4px 7px;
+  }
+  #hero .carousel-hint {
+    z-index: 24;
+    left: 50%;
+    width: min(86vw, 360px);
+    text-align: center;
+    letter-spacing: 0.28em;
+  }
+  .carousel-nav {
+    z-index: 26;
+  }
+  .carousel-nav.prev { left: 22px; }
+  .carousel-nav.next { right: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero.carousel-shell::before { animation: none; }
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  font-family: var(--serif);
+  color: var(--text-faint);
+}
+.empty-state h3 {
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+.empty-state p {
+  font-style: italic;
+  font-size: 16px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s ease, visibility .4s ease;
+}
+.modal-overlay.show { opacity: 1; visibility: visible; }
+.modal {
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid rgba(255,90,106,0.3);
+  position: relative;
+  transform: translateY(24px);
+  transition: transform .4s ease;
+}
+.modal-overlay.show .modal { transform: translateY(0); }
+.modal::-webkit-scrollbar { width: 6px; }
+.modal::-webkit-scrollbar-track { background: transparent; }
+.modal::-webkit-scrollbar-thumb { background: rgba(255,90,106,0.3); }
+
+.modal-close {
+  position: fixed;
+  top: 32px; right: 32px;
+  width: 40px; height: 40px;
+  background: rgba(0,0,0,0.7);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all .3s;
+  z-index: 210;
+  backdrop-filter: blur(10px);
+}
+.modal-close:hover { color: var(--rose); border-color: var(--rose); }
+
+.modal-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+.modal-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.modal-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 100%);
+  pointer-events: none;
+}
+.modal-img-overlay {
+  position: absolute;
+  bottom: 28px; left: 36px; right: 36px;
+  z-index: 3;
+}
+.modal-img-tag {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 10px;
+}
+.modal-img-title {
+  font-family: var(--display);
+  font-size: clamp(24px, 4vw, 38px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+.modal-img-by {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--rose-soft);
+}
+
+.modal-body {
+  padding: 32px 40px 40px;
+}
+.modal-section { margin-bottom: 28px; }
+.modal-section h4 {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.modal-section h4::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background: var(--rose);
+  vertical-align: middle;
+  margin-right: 10px;
+}
+.modal-section p {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--silver);
+  line-height: 1.75;
+}
+
+/* ===== MODAL GALLERY ===== */
+.modal-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.gallery-item {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: all .3s ease;
+}
+.gallery-item:hover {
+  border-color: rgba(255,90,106,0.5);
+  transform: translateY(-2px);
+}
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item:hover::after { opacity: 0; }
+.gallery-item img,
+.gallery-item iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+.gallery-item img {
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.55) 100%);
+  opacity: 1;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.gallery-item .gi-label {
+  position: absolute;
+  bottom: 10px; left: 12px; right: 12px;
+  z-index: 2;
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  pointer-events: none;
+}
+
+/* Featured first gallery item (full width) */
+.modal-gallery.has-featured {
+  grid-template-columns: 1fr;
+}
+.modal-gallery.has-featured .gallery-item:first-child {
+  aspect-ratio: 16/9;
+}
+.modal-gallery.has-featured .gallery-rest {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ===== LIGHTBOX (click image to view full) ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0,0,0,0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease;
+  cursor: zoom-out;
+}
+.lightbox.show { opacity: 1; visibility: visible; }
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 0 80px rgba(255,90,106,0.2);
+}
+.lightbox-caption {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-dim);
+  text-align: center;
+  max-width: 80%;
+}
+.lightbox-close {
+  position: fixed;
+  top: 24px; right: 24px;
+  width: 44px; height: 44px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--line);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 310;
+}
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--line);
+  color: var(--rose-soft);
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 310;
+  transition: all .3s;
+}
+.lightbox-nav:hover { background: rgba(255,90,106,0.2); border-color: var(--rose); }
+.lightbox-prev { left: 24px; }
+.lightbox-next { right: 24px; }
+@media (max-width: 640px) {
+  .lightbox { padding: 20px; }
+  .lightbox-nav { width: 40px; height: 40px; }
+  .lightbox-prev { left: 8px; }
+  .lightbox-next { right: 8px; }
+}
+.modal-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+.modal-meta-item {
+  background: var(--bg-card);
+  padding: 18px 22px;
+}
+.modal-meta-item .k {
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+}
+.modal-meta-item .v {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--text);
+}
+.modal-meta-item .v.rose { color: var(--rose-soft); }
+
+.modal-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.modal-link {
+  padding: 12px 24px;
+  border: 1px solid var(--rose);
+  background: rgba(255,90,106,0.1);
+  color: var(--rose-soft);
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all .3s;
+}
+.modal-link:hover { background: rgba(255,90,106,0.2); color: #fff; }
+.modal-link.secondary {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--text-dim);
+}
+.modal-link.secondary:hover { border-color: var(--rose-soft); color: var(--rose-soft); }
+
+@media (max-width: 640px) {
+  .modal-body { padding: 24px 22px 30px; }
+  .modal-img-overlay { bottom: 20px; left: 22px; right: 22px; }
+  .modal-close { top: 16px; right: 16px; width: 36px; height: 36px; }
+}
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 56px 44px 36px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.footer-brand .name {
+  display: block;
+  width: min(150px, 70vw);
+  height: auto;
+  margin-bottom: 8px;
+}
+.footer-brand .name img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.footer-brand p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-dim);
+  max-width: 360px;
+  line-height: 1.7;
+}
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.footer-bottom .hashtags { color: var(--rose-soft); }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(20px); transition: all .8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a class="logo" href="index.html" aria-label="Về trang chủ"><img src="assets/h3t.png" alt="H3T.ONLYFORCB"></a>
+  <div class="nav-right">
+  
+    <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSc-2ZfbVmK_86bgz4Siqrorj3fsZsMKlTqtjJLFRxIh71SDHQ/viewform" id="submitBtn">+ Đăng ký</a>
+  </div>
+</nav>
+
+<!-- Intro anchor; hero content is rendered as the first carousel slide -->
+<div class="intro-anchor" id="intro"></div>
+
+<!-- ===== TOOLBAR (search + filters) ===== -->
+<div class="toolbar">
+  <div class="toolbar-row">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Tìm project theo tên, FC/FS, mô tả..." />
+      <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="filterPanel">Lọc</button>
+    </div>
+    <button class="view-toggle-btn" id="viewToggleBtn" title="Toggle View">☰</button>
+  </div>
+  <div class="filter-panel" id="filterPanel">
+    <div class="toolbar-row">
+      <div class="filter-group" id="typeFilters"></div>
+    </div>
+    <div class="toolbar-row">
+      <div class="filter-group" id="actorFilters"></div>
+    </div>
+    <div class="toolbar-row">
+      <div class="filter-group" id="statusFilters"></div>
+      <div class="toolbar-meta" id="resultCount">— projects</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROJECT CAROUSEL ===== -->
+<main id="grid">
+
+  <!-- Ring View Mode (default) -->
+  <div class="carousel-shell" id="hero" style="display: flex;">
+    <div class="carousel-hero hero-overlay">
+      <img class="intro-logo" src="assets/LOGO-NOTAGLINE.png" alt="BE[X]YOND Logo">
+      <p class="sub">[X] Project</p>
+      <p class="desc">Tập hợp tất cả project của FC, fansite, và fan lẻ trong umbrella campaign BE[X]YOND.<br>Từ một ánh sáng đơn độc — đến cả một bầu trời.</p>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num" id="statTotal">—</div>
+          <div class="hero-stat-label">Projects</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" id="statCountries">—</div>
+          <div class="hero-stat-label">Quốc gia</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" id="statLedScreens">—</div>
+          <div class="hero-stat-label">Màn LED</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="grid" id="gridContainer" aria-label="Project carousel"></div>
+  </div>
+
+    <!-- Grid View Mode -->
+  <div class="grid-view-shell" id="gridViewShell" style="display: none;">
+    <div class="projects-grid" id="projectsGridContainer"></div>
+  </div>
+
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <h3>Không tìm thấy project nào</h3>
+    <p>Thử chọn lại bộ lọc, hoặc dùng từ khoá khác để tìm trong bầu trời này.</p>
+  </div>
+</main>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modal">
+  <button class="modal-close" id="modalClose">×</button>
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">×</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+  <img id="lightboxImg" alt="" />
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-row">
+    <div class="footer-brand">
+      <div class="name"><img src="assets/footnote.png" alt="BE[X]YOND"></div>
+      <p>Beyond with Cường Bạch — Birthday Project 2026, by Whiterose Fandom. A journey of light, growth, and transformation.</p>
+    </div>
+    <div style="font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--text-dim); max-width: 280px; text-align: right; line-height: 1.7;">
+      "Beyond seeing you, we choose to stay for the journey."
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Whiterose Fandom · All rights reserved</div>
+    <div class="hashtags">#BEXYOND_CuongBach · #BeyondWithCuongBach</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+
+const SUPABASE_URL = 'https://uevefacjuhituefgkbmz.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_mzeexa_VSIR16okwPn0oxg_aIYVMwN7';
+const PROJECTS_TABLE = 'projects';
+const GOOGLE_DRIVE_API_KEY = 'AIzaSyCZkRafUsjUWDjcB6HlhQBXgD9tVZUo4so';
+
+// ============ INLINE SVG IMAGES (12 mini artworks) ============
+// Compact inline SVG data URIs — same tone as BE[X]YOND (black + rosé)
+function makeSVG(svg) {
+  return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+}
+
+const DEFS = `
+<defs>
+  <radialGradient id="rose" cx="50%" cy="50%"><stop offset="0%" stop-color="#ffc6c6" stop-opacity="0.95"/><stop offset="40%" stop-color="#ff8a8a" stop-opacity="0.7"/><stop offset="100%" stop-color="#ff5a6a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="white" cx="50%" cy="50%"><stop offset="0%" stop-color="#fff"/><stop offset="50%" stop-color="#ffe0e0" stop-opacity="0.5"/><stop offset="100%" stop-color="#ff8a8a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a0608"/><stop offset="100%" stop-color="#000"/></linearGradient>
+  <linearGradient id="darkBottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.95"/></linearGradient>
+  <filter id="bigGlow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>`;
+
+function stars(n, seed) {
+  let s = '';
+  let r = seed;
+  for (let i = 0; i < n; i++) {
+    r = (r * 9301 + 49297) % 233280;
+    const x = (r % 1200);
+    r = (r * 9301 + 49297) % 233280;
+    const y = (r % 750);
+    r = (r * 9301 + 49297) % 233280;
+    const o = 0.3 + (r % 60) / 100;
+    s += `<circle cx="${x}" cy="${y}" r="1" fill="#fff" opacity="${o.toFixed(2)}"/>`;
+  }
+  return s;
+}
+
+const baseBg = (seed) => `<rect width="1200" height="750" fill="#050305"/>${stars(45, seed)}`;
+
+const SVG_LED = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}${baseBg(1)}
+<g opacity="0.6">
+<rect x="0" y="520" width="80" height="230" fill="#0a0a0e"/><rect x="85" y="480" width="100" height="270" fill="#0c0c12"/>
+<rect x="190" y="430" width="140" height="320" fill="#0a0a10"/><rect x="335" y="500" width="90" height="250" fill="#0c0c14"/>
+<rect x="430" y="380" width="200" height="370" fill="#08080d"/><rect x="635" y="460" width="120" height="290" fill="#0c0c12"/>
+<rect x="760" y="420" width="170" height="330" fill="#0a0a10"/><rect x="935" y="490" width="100" height="260" fill="#0c0c14"/>
+<rect x="1040" y="450" width="160" height="300" fill="#0a0a10"/>
+</g>
+<g transform="translate(400 180)">
+<rect x="-20" y="-20" width="440" height="260" fill="#000" stroke="rgba(255,180,180,0.25)" stroke-width="2"/>
+<rect x="0" y="0" width="400" height="220" fill="#050305"/>
+<text x="200" y="100" font-family="serif" font-size="58" font-weight="500" fill="#fff" text-anchor="middle" letter-spacing="3">BE<tspan fill="#ff8a8a" font-style="italic">[X]</tspan>YOND</text>
+<text x="200" y="140" font-family="serif" font-size="18" font-style="italic" fill="#ffc6c6" text-anchor="middle">Beyond with Cường Bạch</text>
+<text x="200" y="180" font-family="sans-serif" font-size="10" fill="#999" text-anchor="middle" letter-spacing="6">CƯỜNG BẠCH · 26TH BIRTHDAY</text>
+<ellipse cx="200" cy="110" rx="220" ry="120" fill="url(#rose)" opacity="0.25"/>
+</g>
+<polygon points="600,180 400,750 800,750" fill="url(#rose)" opacity="0.08"/>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.5"/></svg>`;
+
+const SVG_EXHIBITION = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}
+<rect width="1200" height="750" fill="#08060a"/>
+<rect x="0" y="550" width="1200" height="200" fill="#050305"/>
+<rect x="0" y="548" width="1200" height="3" fill="rgba(255,180,180,0.15)"/>
+<rect x="200" y="200" width="220" height="320" fill="#000" stroke="#1a1015" stroke-width="3"/>
+<ellipse cx="310" cy="360" rx="80" ry="60" fill="url(#rose)" opacity="0.5" filter="url(#bigGlow)"/>
+<g transform="translate(310 360) scale(0.5)">
+<path d="M0,0 Q-60,-50 -90,-20 Q-100,15 -50,10 Q-15,5 0,0" fill="url(#rose)" opacity="0.9"/>
+<path d="M0,0 Q-50,40 -70,70 Q-30,75 -15,40 Q-5,15 0,0" fill="url(#rose)" opacity="0.75"/>
+<path d="M0,0 Q60,-50 90,-20 Q100,15 50,10 Q15,5 0,0" fill="url(#rose)" opacity="0.9"/>
+<path d="M0,0 Q50,40 70,70 Q30,75 15,40 Q5,15 0,0" fill="url(#rose)" opacity="0.75"/>
+</g>
+<rect x="480" y="160" width="240" height="380" fill="#000" stroke="#241218" stroke-width="3"/>
+<circle cx="600" cy="350" r="60" fill="url(#white)" opacity="0.6" filter="url(#bigGlow)"/>
+<g transform="translate(600 350)" opacity="0.85">
+<line x1="0" y1="-50" x2="0" y2="50" stroke="#ffc6c6" stroke-width="2"/>
+<line x1="-50" y1="0" x2="50" y2="0" stroke="#ffc6c6" stroke-width="2"/>
+<line x1="-35" y1="-35" x2="35" y2="35" stroke="#ffc6c6" stroke-width="1.5"/>
+<line x1="-35" y1="35" x2="35" y2="-35" stroke="#ffc6c6" stroke-width="1.5"/>
+<circle r="10" fill="#fff"/>
+</g>
+<rect x="780" y="220" width="220" height="300" fill="#000" stroke="#1a1015" stroke-width="3"/>
+<g stroke="rgba(255,180,180,0.5)" stroke-width="1" fill="none">
+<line x1="830" y1="290" x2="890" y2="330"/><line x1="890" y1="330" x2="950" y2="310"/>
+<line x1="890" y1="330" x2="870" y2="400"/><line x1="870" y1="400" x2="930" y2="440"/>
+</g>
+<g fill="#fff"><circle cx="830" cy="290" r="3"/><circle cx="890" cy="330" r="4"/><circle cx="950" cy="310" r="3"/><circle cx="870" cy="400" r="3"/><circle cx="930" cy="440" r="4"/></g>
+<polygon points="310,200 240,540 380,540" fill="url(#rose)" opacity="0.05"/>
+<polygon points="600,160 510,540 690,540" fill="url(#rose)" opacity="0.08"/>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.4"/></svg>`;
+
+const SVG_PHOTOBOOTH = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}
+<rect width="1200" height="750" fill="url(#dark)"/>${stars(20, 3)}
+<g opacity="0.7">
+<path d="M0,0 L260,0 Q240,375 260,750 L0,750 Z" fill="#0d0608"/>
+<path d="M1200,0 L940,0 Q960,375 940,750 L1200,750 Z" fill="#0d0608"/>
+</g>
+<g transform="translate(600 375)">
+<ellipse cx="0" cy="0" rx="320" ry="280" fill="url(#rose)" opacity="0.2" filter="url(#bigGlow)"/>
+<rect x="-180" y="-220" width="360" height="440" fill="#0a0608" stroke="#fff" stroke-width="3"/>
+<rect x="-160" y="-200" width="320" height="320" fill="#1a0a0e"/>
+<path d="M0,30 Q-60,-30 -60,-70 Q-60,-100 -30,-100 Q0,-100 0,-70 Q0,-100 30,-100 Q60,-100 60,-70 Q60,-30 0,30 Z" fill="url(#rose)" opacity="0.7" transform="translate(0 -30)"/>
+<text x="0" y="180" font-family="serif" font-style="italic" font-size="28" fill="#fff" text-anchor="middle">become a light</text>
+<text x="0" y="205" font-family="sans-serif" font-size="9" fill="#ff8a8a" text-anchor="middle" letter-spacing="4">BE[X]YOND · 22.06</text>
+</g>
+<g fill="#ffdcdc">
+<circle cx="420" cy="155" r="4"/><circle cx="560" cy="145" r="4"/><circle cx="700" cy="145" r="4"/>
+<circle cx="780" cy="595" r="4"/><circle cx="630" cy="605" r="4"/><circle cx="420" cy="595" r="4"/>
+<circle cx="412" cy="290" r="4"/><circle cx="412" cy="430" r="4"/>
+<circle cx="788" cy="290" r="4"/><circle cx="788" cy="430" r="4"/>
+</g>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.35"/></svg>`;
+
+const SVG_CHARITY = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}${baseBg(4)}
+<ellipse cx="600" cy="500" rx="500" ry="200" fill="url(#rose)" opacity="0.2" filter="url(#bigGlow)"/>
+<g transform="translate(600 450)">
+<g transform="translate(-200 0)">
+<rect x="-130" y="-100" width="260" height="180" fill="#1a0a0e" stroke="rgba(255,180,180,0.3)"/>
+<rect x="-130" y="-100" width="260" height="40" fill="#2a1015"/>
+<rect x="-10" y="-100" width="20" height="180" fill="rgba(255,180,180,0.7)"/>
+<rect x="-130" y="-30" width="260" height="6" fill="rgba(255,180,180,0.7)"/>
+<ellipse cx="0" cy="-100" rx="25" ry="12" fill="rgba(255,140,140,0.85)"/>
+</g>
+<g transform="translate(180 30) rotate(-8)">
+<rect x="-90" y="-70" width="180" height="120" fill="#140609" stroke="rgba(255,180,180,0.25)"/>
+<rect x="-90" y="-70" width="180" height="28" fill="#1f0a0d"/>
+<rect x="-6" y="-70" width="12" height="120" fill="rgba(255,180,180,0.6)"/>
+</g>
+<g transform="translate(0 80)">
+<rect x="-100" y="-70" width="200" height="130" fill="#241015" stroke="rgba(255,200,200,0.5)" stroke-width="2"/>
+<rect x="-100" y="-70" width="200" height="30" fill="#3a151c"/>
+<rect x="-8" y="-70" width="16" height="130" fill="rgba(255,200,200,0.95)"/>
+<rect x="-100" y="-22" width="200" height="6" fill="rgba(255,200,200,0.95)"/>
+<ellipse cx="0" cy="-70" rx="32" ry="15" fill="rgba(255,180,180,0.95)"/>
+<rect x="-100" y="-70" width="200" height="30" fill="url(#white)" opacity="0.4"/>
+</g>
+</g>
+<g transform="translate(900 200)">
+<text font-family="serif" font-size="72" font-style="italic" fill="#ff8a8a">26</text>
+<text y="22" font-family="sans-serif" font-size="10" letter-spacing="5" fill="#ff8a8a">HOPES</text>
+</g>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.4"/></svg>`;
+
+const SVG_MESSBOOK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}
+<rect width="1200" height="750" fill="#0a0608"/>${stars(20, 5)}
+<ellipse cx="600" cy="400" rx="500" ry="280" fill="url(#rose)" opacity="0.18" filter="url(#bigGlow)"/>
+<g transform="translate(600 400)">
+<ellipse cx="0" cy="220" rx="400" ry="20" fill="#000" opacity="0.6"/>
+<path d="M-380,-200 L0,-180 L380,-200 L380,200 L0,220 L-380,200 Z" fill="#f5ebe5" opacity="0.95"/>
+<line x1="0" y1="-180" x2="0" y2="220" stroke="#5a3a3f" stroke-width="0.5" opacity="0.5"/>
+<g stroke="#3a1818" stroke-width="1" opacity="0.5">
+<line x1="-340" y1="-130" x2="-60" y2="-128"/><line x1="-340" y1="-100" x2="-80" y2="-98"/>
+<line x1="-340" y1="-70" x2="-50" y2="-68"/><line x1="-340" y1="-40" x2="-100" y2="-38"/>
+<line x1="-340" y1="-10" x2="-70" y2="-8"/><line x1="-340" y1="20" x2="-90" y2="22"/>
+<line x1="-340" y1="50" x2="-60" y2="52"/><line x1="-340" y1="80" x2="-110" y2="82"/>
+<line x1="-340" y1="110" x2="-80" y2="112"/><line x1="-340" y1="140" x2="-50" y2="142"/>
+</g>
+<text x="-340" y="-160" font-family="serif" font-style="italic" font-size="14" fill="#5a3a3f">Dear Cường,</text>
+<g transform="translate(180 0)" opacity="0.7">
+<path d="M0,0 Q-50,-40 -75,-15 Q-85,15 -45,10 Q-15,5 0,0" fill="#c95a5a"/>
+<path d="M0,0 Q-40,30 -55,55 Q-25,60 -15,30 Q-5,12 0,0" fill="#c95a5a" opacity="0.85"/>
+<path d="M0,0 Q50,-40 75,-15 Q85,15 45,10 Q15,5 0,0" fill="#c95a5a"/>
+<path d="M0,0 Q40,30 55,55 Q25,60 15,30 Q5,12 0,0" fill="#c95a5a" opacity="0.85"/>
+</g>
+<text x="180" y="120" font-family="serif" font-style="italic" font-size="14" fill="#5a3a3f" text-anchor="middle">"Every letter, a light."</text>
+</g>
+<g transform="translate(220 180) rotate(-12)" opacity="0.85">
+<rect x="-50" y="-30" width="100" height="60" fill="#1a0d10" stroke="#c95a5a"/>
+<path d="M-50,-30 L0,5 L50,-30" stroke="#c95a5a" fill="none"/>
+</g>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.35"/></svg>`;
+
+const SVG_STREAM = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}${baseBg(6)}
+<g transform="translate(380 375)">
+<circle r="240" fill="#0a0608"/>
+<g fill="none" stroke="#1a0d10" stroke-width="0.8" opacity="0.6">
+<circle r="225"/><circle r="210"/><circle r="195"/><circle r="180"/><circle r="165"/><circle r="150"/><circle r="135"/><circle r="120"/><circle r="105"/>
+</g>
+<g fill="none" stroke="rgba(255,140,140,0.18)"><circle r="220"/><circle r="170"/><circle r="130"/></g>
+<circle r="80" fill="url(#rose)" opacity="0.7"/>
+<circle r="3" fill="#0a0608"/>
+<text y="-15" font-family="serif" font-size="13" font-style="italic" fill="#fff" text-anchor="middle">BE[X]YOND</text>
+<text y="5" font-family="sans-serif" font-size="8" fill="#ffc6c6" text-anchor="middle" letter-spacing="4">26 SONGS</text>
+</g>
+<g transform="translate(820 375)" fill="url(#rose)">
+${[-180,-160,-140,-120,-100,-80,-60,-40,-20,0,20,40,60,80,100,120,140,160].map((x,i) => {
+  const h = 40 + Math.abs(Math.sin(i*0.7)) * 260;
+  return `<rect x="${x}" y="${-h/2}" width="4" height="${h}" rx="2"/>`;
+}).join('')}
+<line x1="-200" y1="0" x2="170" y2="0" stroke="rgba(255,200,200,0.2)" stroke-width="1"/>
+</g>
+<text x="820" y="600" font-family="serif" font-style="italic" font-size="22" fill="#fff">Playlist for Cường</text>
+<text x="820" y="626" font-family="sans-serif" font-size="11" fill="#ff8a8a" letter-spacing="3">26 TRACKS · 1H 38M</text>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.3"/></svg>`;
+
+const SVG_LED_SEOUL = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}${baseBg(7)}
+<g opacity="0.7">
+<rect x="65" y="320" width="90" height="430" fill="#0a0a12"/><rect x="235" y="220" width="110" height="530" fill="#0c0c16"/>
+<rect x="435" y="180" width="140" height="570" fill="#0c0c18"/><rect x="675" y="240" width="120" height="510" fill="#0c0c18"/>
+<rect x="885" y="200" width="160" height="550" fill="#0c0c1a"/>
+</g>
+<g stroke="rgba(255,140,140,0.4)" stroke-width="1" fill="none">
+<rect x="235" y="220" width="110" height="530"/><rect x="435" y="180" width="140" height="570"/><rect x="885" y="200" width="160" height="550"/>
+</g>
+<g transform="translate(700 230)">
+<rect x="-100" y="-30" width="240" height="380" fill="#000" stroke="rgba(255,180,180,0.35)" stroke-width="2"/>
+<rect x="-90" y="-20" width="220" height="360" fill="#0a0306"/>
+<text x="20" y="60" font-family="serif" font-size="28" font-weight="500" fill="#fff" text-anchor="middle" letter-spacing="2">BE<tspan fill="#ff8a8a" font-style="italic">[X]</tspan>YOND</text>
+<text x="20" y="85" font-family="serif" font-size="12" font-style="italic" fill="#ffc6c6" text-anchor="middle">Beyond with Cường Bạch</text>
+<g transform="translate(20 180)">
+<path d="M0,0 Q-45,-35 -65,-12 Q-72,15 -40,8 Q-12,4 0,0" fill="url(#rose)"/>
+<path d="M0,0 Q-35,28 -50,50 Q-22,55 -12,28 Q-4,10 0,0" fill="url(#rose)" opacity="0.85"/>
+<path d="M0,0 Q45,-35 65,-12 Q72,15 40,8 Q12,4 0,0" fill="url(#rose)"/>
+<path d="M0,0 Q35,28 50,50 Q22,55 12,28 Q4,10 0,0" fill="url(#rose)" opacity="0.85"/>
+</g>
+<text x="20" y="325" font-family="sans-serif" font-size="7" fill="#999" text-anchor="middle" letter-spacing="3">GANGNAM · SEOUL · 22.06.2026</text>
+<rect x="-90" y="-20" width="220" height="360" fill="url(#rose)" opacity="0.12"/>
+</g>
+<ellipse cx="600" cy="700" rx="700" ry="80" fill="url(#rose)" opacity="0.12" filter="url(#bigGlow)"/>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.3"/></svg>`;
+
+const SVG_IGADS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}${baseBg(8)}
+<ellipse cx="600" cy="375" rx="500" ry="280" fill="url(#rose)" opacity="0.15" filter="url(#bigGlow)"/>
+<g transform="translate(600 375)">
+<rect x="-130" y="-280" width="260" height="560" rx="38" fill="#0a0608" stroke="#2a1518" stroke-width="3"/>
+<rect x="-118" y="-268" width="236" height="536" rx="28" fill="#080306"/>
+<rect x="-30" y="-268" width="60" height="20" rx="10" fill="#0a0608"/>
+<circle cx="-95" cy="-200" r="14" fill="url(#rose)"/>
+<text x="-75" y="-205" font-family="sans-serif" font-size="9" font-weight="600" fill="#fff">whiterose.fandom</text>
+<text x="-75" y="-192" font-family="sans-serif" font-size="7" fill="#ff8a8a">Sponsored</text>
+<rect x="-118" y="-180" width="236" height="236" fill="#0a0306"/>
+<ellipse cx="0" cy="-62" rx="120" ry="100" fill="url(#rose)" opacity="0.35" filter="url(#bigGlow)"/>
+<g transform="translate(0 -62) scale(0.65)">
+<path d="M0,0 Q-55,-42 -80,-15 Q-90,18 -45,12 Q-15,5 0,0" fill="url(#rose)"/>
+<path d="M0,0 Q-45,35 -62,62 Q-28,65 -15,32 Q-5,12 0,0" fill="url(#rose)" opacity="0.85"/>
+<path d="M0,0 Q55,-42 80,-15 Q90,18 45,12 Q15,5 0,0" fill="url(#rose)"/>
+<path d="M0,0 Q45,35 62,62 Q28,65 15,32 Q5,12 0,0" fill="url(#rose)" opacity="0.85"/>
+</g>
+<text x="-100" y="100" font-family="sans-serif" font-size="9" fill="#fff">♡  2.6M</text>
+<text x="-100" y="135" font-family="sans-serif" font-size="8" fill="#ccc">From a single light...</text>
+<text x="-100" y="148" font-family="sans-serif" font-size="8" fill="#ff8a8a">#BEXYOND_CuongBach</text>
+<rect x="-100" y="170" width="200" height="36" rx="6" fill="rgba(255,140,140,0.15)" stroke="#ff8a8a"/>
+<text x="0" y="193" font-family="sans-serif" font-size="11" font-weight="600" fill="#ffc6c6" text-anchor="middle" letter-spacing="2">LEARN MORE</text>
+</g>
+<g><g transform="translate(380 240)"><circle r="22" fill="#ff6c6c"/><text y="6" font-size="20" text-anchor="middle">♡</text></g>
+<g transform="translate(910 510)"><circle r="22" fill="#ff8a8a"/><text y="6" font-size="20" text-anchor="middle">♡</text></g></g>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.3"/></svg>`;
+
+const SVG_GRAFFITI = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}
+<rect width="1200" height="750" fill="#1a1216"/>
+<g opacity="0.4"><rect x="0" y="180" width="1200" height="6" fill="#0c080a"/><rect x="0" y="380" width="1200" height="6" fill="#0c080a"/><rect x="0" y="580" width="1200" height="6" fill="#0c080a"/></g>
+<g stroke="rgba(0,0,0,0.3)" stroke-width="1">
+<line x1="100" y1="0" x2="100" y2="80"/><line x1="280" y1="0" x2="280" y2="80"/>
+<line x1="460" y1="0" x2="460" y2="80"/><line x1="640" y1="0" x2="640" y2="80"/>
+<line x1="820" y1="0" x2="820" y2="80"/><line x1="1000" y1="0" x2="1000" y2="80"/>
+</g>
+<g transform="translate(600 380)">
+<ellipse cx="0" cy="0" rx="380" ry="280" fill="url(#rose)" opacity="0.3" filter="url(#bigGlow)"/>
+<path d="M0,0 Q-130,-110 -190,-40 Q-220,30 -110,25 Q-40,12 0,0" fill="url(#rose)" opacity="0.95"/>
+<path d="M0,0 Q-110,80 -160,150 Q-80,165 -40,80 Q-15,22 0,0" fill="url(#rose)" opacity="0.85"/>
+<path d="M0,0 Q130,-110 190,-40 Q220,30 110,25 Q40,12 0,0" fill="url(#rose)" opacity="0.95"/>
+<path d="M0,0 Q110,80 160,150 Q80,165 40,80 Q15,22 0,0" fill="url(#rose)" opacity="0.85"/>
+<ellipse cx="0" cy="15" rx="5" ry="65" fill="#fff" opacity="0.9"/>
+<rect x="-90" y="20" width="2" height="40" fill="#ff5a6a" opacity="0.6"/>
+<rect x="40" y="30" width="2" height="55" fill="#ff5a6a" opacity="0.6"/>
+</g>
+<text x="600" y="640" font-family="serif" font-style="italic" font-size="34" fill="#ffc6c6" text-anchor="middle" opacity="0.85">— beyond —</text>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.4"/></svg>`;
+
+const SVG_QA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}${baseBg(10)}
+<ellipse cx="600" cy="400" rx="450" ry="280" fill="url(#rose)" opacity="0.2" filter="url(#bigGlow)"/>
+<g transform="translate(600 380)">
+<rect x="-55" y="-130" width="110" height="160" rx="55" fill="#0a0608" stroke="rgba(255,180,180,0.5)" stroke-width="2"/>
+<g stroke="rgba(255,180,180,0.4)" stroke-width="1" fill="none">
+<line x1="-50" y1="-95" x2="50" y2="-95"/><line x1="-52" y1="-65" x2="52" y2="-65"/>
+<line x1="-52" y1="-35" x2="52" y2="-35"/><line x1="-52" y1="-5" x2="52" y2="-5"/>
+<line x1="-45" y1="20" x2="45" y2="20"/>
+</g>
+<rect x="-3" y="30" width="6" height="80" fill="#1a0608"/>
+<rect x="-25" y="105" width="50" height="8" rx="2" fill="#1a0608"/>
+</g>
+<g fill="none" stroke="url(#rose)" stroke-width="2">
+<path d="M210,380 Q175,310 210,240" opacity="0.5"/><path d="M170,380 Q120,290 170,200" opacity="0.4"/>
+<path d="M990,380 Q1025,310 990,240" opacity="0.5"/><path d="M1030,380 Q1080,290 1030,200" opacity="0.4"/>
+</g>
+<g transform="translate(220 180)">
+<path d="M-60,-25 Q-60,-50 -30,-50 L40,-50 Q70,-50 70,-25 L70,15 Q70,40 40,40 L0,40 L-15,55 L-10,40 L-30,40 Q-60,40 -60,15 Z" fill="rgba(255,140,140,0.18)" stroke="rgba(255,180,180,0.5)"/>
+<text x="5" y="-3" font-family="serif" font-style="italic" font-size="12" fill="#fff" text-anchor="middle">"Cường ơi..."</text>
+</g>
+<g transform="translate(980 220)">
+<path d="M-50,-25 Q-50,-50 -20,-50 L50,-50 Q80,-50 80,-25 L80,15 Q80,40 50,40 L25,40 L40,55 L15,40 L-20,40 Q-50,40 -50,15 Z" fill="rgba(255,140,140,0.18)" stroke="rgba(255,180,180,0.5)"/>
+<text x="15" y="-3" font-family="serif" font-style="italic" font-size="12" fill="#fff" text-anchor="middle">"Lời chúc..."</text>
+</g>
+<text x="600" y="640" font-family="sans-serif" font-size="11" fill="#ff8a8a" text-anchor="middle" letter-spacing="6">TÂM SỰ CÙNG CƯỜNG · LIVE</text>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.3"/></svg>`;
+
+const SVG_FANBOOK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}
+<rect width="1200" height="750" fill="#080608"/>${stars(20, 11)}
+<ellipse cx="600" cy="200" rx="600" ry="200" fill="url(#rose)" opacity="0.12" filter="url(#bigGlow)"/>
+<g transform="translate(600 400) rotate(-3)">
+<rect x="-405" y="-225" width="810" height="450" rx="4" fill="#000" opacity="0.5" transform="translate(8 12)"/>
+<rect x="-400" y="-220" width="800" height="440" fill="#f0e8e2"/>
+<rect x="-390" y="-210" width="380" height="420" fill="#f5ede7"/>
+<text x="-200" y="-150" font-family="serif" font-size="38" font-weight="500" fill="#3a1a20" text-anchor="middle" letter-spacing="2">BE<tspan font-style="italic" fill="#a04050">[X]</tspan>YOND</text>
+<text x="-200" y="-118" font-family="serif" font-style="italic" font-size="14" fill="#5a2a32" text-anchor="middle">The Light Archive</text>
+<g transform="translate(-200 30)" opacity="0.85">
+<path d="M0,0 Q-65,-50 -95,-18 Q-105,18 -55,12 Q-18,4 0,0" fill="#c95a5a"/>
+<path d="M0,0 Q65,-50 95,-18 Q105,18 55,12 Q18,4 0,0" fill="#c95a5a"/>
+</g>
+<rect x="10" y="-210" width="380" height="420" fill="#f5ede7"/>
+<rect x="40" y="-180" width="320" height="240" fill="#1a0a10"/>
+<ellipse cx="200" cy="-60" rx="120" ry="80" fill="url(#rose)" opacity="0.6"/>
+<g transform="translate(200 -60) scale(0.4)">
+<path d="M0,0 Q-55,-42 -80,-15 Q-90,18 -45,12 Q-15,5 0,0" fill="url(#rose)"/>
+<path d="M0,0 Q55,-42 80,-15 Q90,18 45,12 Q15,5 0,0" fill="url(#rose)"/>
+</g>
+<g stroke="#5a2a32" stroke-width="0.7" opacity="0.5">
+<line x1="50" y1="100" x2="350" y2="100"/><line x1="50" y1="118" x2="340" y2="118"/>
+<line x1="50" y1="136" x2="350" y2="136"/><line x1="50" y1="154" x2="320" y2="154"/>
+</g>
+<text x="50" y="80" font-family="serif" font-style="italic" font-size="11" fill="#7a3038">"From a single light..."</text>
+</g>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.25"/></svg>`;
+
+const SVG_CAFE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">${DEFS}
+<rect width="1200" height="750" fill="#0e0608"/>
+<g opacity="0.6">
+<rect x="100" y="60" width="220" height="280" fill="rgba(255,180,180,0.15)"/>
+<rect x="780" y="40" width="240" height="320" fill="rgba(255,180,180,0.12)"/>
+</g>
+<g><line x1="350" y1="0" x2="350" y2="140" stroke="#241016"/>
+<circle cx="350" cy="155" r="22" fill="#1a0608" stroke="rgba(255,180,180,0.6)" stroke-width="2"/>
+<circle cx="350" cy="155" r="14" fill="url(#rose)" opacity="0.95"/>
+<line x1="600" y1="0" x2="600" y2="100" stroke="#241016"/>
+<circle cx="600" cy="115" r="22" fill="#1a0608" stroke="rgba(255,180,180,0.6)" stroke-width="2"/>
+<circle cx="600" cy="115" r="14" fill="url(#rose)" opacity="0.95"/>
+<line x1="850" y1="0" x2="850" y2="160" stroke="#241016"/>
+<circle cx="850" cy="175" r="22" fill="#1a0608" stroke="rgba(255,180,180,0.6)" stroke-width="2"/>
+<circle cx="850" cy="175" r="14" fill="url(#rose)" opacity="0.95"/>
+</g>
+<rect x="0" y="500" width="1200" height="250" fill="#1a0d12"/>
+<rect x="0" y="500" width="1200" height="3" fill="rgba(255,180,180,0.2)"/>
+<g transform="translate(600 540)">
+<ellipse cx="10" cy="160" rx="100" ry="15" fill="#000" opacity="0.6"/>
+<path d="M-70,-50 L75,-50 L60,150 L-55,150 Z" fill="#fff" opacity="0.95"/>
+<ellipse cx="2" cy="-50" rx="73" ry="12" fill="#1a0608"/>
+<ellipse cx="2" cy="-52" rx="73" ry="10" fill="#3a1a20"/>
+<path d="M-65,10 L70,10 L62,100 L-58,100 Z" fill="#1a0608"/>
+<path d="M-65,10 L70,10 L62,100 L-58,100 Z" fill="url(#rose)" opacity="0.3"/>
+<text x="3" y="48" font-family="serif" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" letter-spacing="2">BE<tspan font-style="italic" fill="#ff8a8a">[X]</tspan>YOND</text>
+<text x="3" y="68" font-family="serif" font-style="italic" font-size="9" fill="#ffc6c6" text-anchor="middle">Cường Bạch · 26</text>
+<path d="M-30,-60 Q-25,-90 -32,-110 Q-28,-130 -22,-150" stroke="rgba(255,200,200,0.5)" stroke-width="2" fill="none"/>
+<path d="M0,-60 Q5,-95 -2,-115 Q2,-140 -4,-160" stroke="rgba(255,200,200,0.4)" stroke-width="2" fill="none"/>
+<path d="M30,-60 Q35,-90 28,-110 Q32,-135 26,-155" stroke="rgba(255,200,200,0.5)" stroke-width="2" fill="none"/>
+</g>
+<rect width="1200" height="750" fill="url(#darkBottom)" opacity="0.35"/></svg>`;
+
+const IMG = {
+  led_hanoi: makeSVG(SVG_LED),
+  exhibition: makeSVG(SVG_EXHIBITION),
+  photobooth: makeSVG(SVG_PHOTOBOOTH),
+  charity: makeSVG(SVG_CHARITY),
+  messbook: makeSVG(SVG_MESSBOOK),
+  stream: makeSVG(SVG_STREAM),
+  led_seoul: makeSVG(SVG_LED_SEOUL),
+  igads: makeSVG(SVG_IGADS),
+  graffiti: makeSVG(SVG_GRAFFITI),
+  qa: makeSVG(SVG_QA),
+  fanbook: makeSVG(SVG_FANBOOK),
+  cafe: makeSVG(SVG_CAFE),
+};
+
+// ============ GALLERY VARIANT SVGS (extra mockup angles per project) ============
+// These act as "evidence photos" - different angles/moments of the same project
+function svgVariant(seed, kind) {
+  // Generate small variant SVGs with different compositions
+  const variants = {
+    'led-angle1': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#050305"/>${stars(35, seed)}
+      <g opacity="0.7">
+        <rect x="0" y="500" width="120" height="300" fill="#0a0a0e"/>
+        <rect x="125" y="440" width="200" height="360" fill="#0c0c14"/>
+        <rect x="330" y="380" width="180" height="420" fill="#0a0a10"/>
+        <rect x="515" y="420" width="160" height="380" fill="#0c0c12"/>
+        <rect x="680" y="460" width="120" height="340" fill="#0a0a14"/>
+      </g>
+      <g transform="translate(400 280)">
+        <rect x="-150" y="-100" width="300" height="200" fill="#000" stroke="rgba(255,180,180,0.4)" stroke-width="2"/>
+        <text x="0" y="-20" font-family="serif" font-size="42" font-weight="500" fill="#fff" text-anchor="middle">BE<tspan fill="#ff8a8a" font-style="italic">[X]</tspan>YOND</text>
+        <text x="0" y="20" font-family="serif" font-size="13" font-style="italic" fill="#ffc6c6" text-anchor="middle">Beyond with Cường Bạch</text>
+        <text x="0" y="60" font-family="sans-serif" font-size="9" fill="#999" text-anchor="middle" letter-spacing="3">CƯỜNG BẠCH · 26TH BIRTHDAY</text>
+        <ellipse rx="200" ry="120" fill="url(#rose)" opacity="0.3"/>
+      </g>
+      <polygon points="400,280 250,800 550,800" fill="url(#rose)" opacity="0.1"/>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.4"/></svg>`,
+
+    'led-crowd': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#080308"/>${stars(25, seed)}
+      <ellipse cx="400" cy="280" rx="350" ry="180" fill="url(#rose)" opacity="0.2" filter="url(#bigGlow)"/>
+      <g transform="translate(400 200)">
+        <rect x="-200" y="-120" width="400" height="260" fill="#0a0306" stroke="rgba(255,180,180,0.3)" stroke-width="2"/>
+        <text x="0" y="-20" font-family="serif" font-size="50" font-weight="500" fill="#fff" text-anchor="middle">BE<tspan fill="#ff8a8a" font-style="italic">[X]</tspan>YOND</text>
+        <ellipse cx="0" cy="-10" rx="240" ry="100" fill="url(#rose)" opacity="0.25"/>
+      </g>
+      <!-- Crowd silhouette -->
+      <g opacity="0.7" fill="#000">
+        <ellipse cx="100" cy="700" rx="40" ry="60"/><ellipse cx="180" cy="710" rx="35" ry="55"/>
+        <ellipse cx="260" cy="700" rx="45" ry="70"/><ellipse cx="340" cy="705" rx="40" ry="65"/>
+        <ellipse cx="420" cy="710" rx="38" ry="60"/><ellipse cx="500" cy="700" rx="42" ry="68"/>
+        <ellipse cx="580" cy="708" rx="40" ry="62"/><ellipse cx="660" cy="700" rx="38" ry="65"/>
+        <ellipse cx="720" cy="710" rx="35" ry="55"/>
+      </g>
+      <!-- Phone lights -->
+      <g fill="#ffd0d4" opacity="0.8">
+        <rect x="105" y="650" width="3" height="6"/><rect x="185" y="655" width="3" height="6"/>
+        <rect x="265" y="645" width="3" height="6"/><rect x="345" y="650" width="3" height="6"/>
+        <rect x="425" y="655" width="3" height="6"/><rect x="505" y="645" width="3" height="6"/>
+        <rect x="585" y="655" width="3" height="6"/>
+      </g>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.3"/></svg>`,
+
+    'gallery-detail': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#08060a"/>
+      <rect x="0" y="600" width="800" height="200" fill="#050305"/>
+      <rect x="200" y="120" width="400" height="500" fill="#000" stroke="#2a1418" stroke-width="4"/>
+      <rect x="220" y="140" width="360" height="460" fill="#0a0508"/>
+      <ellipse cx="400" cy="370" rx="140" ry="100" fill="url(#rose)" opacity="0.55" filter="url(#bigGlow)"/>
+      <g transform="translate(400 370)">
+        <path d="M0,0 Q-65,-50 -95,-18 Q-105,18 -55,12 Q-18,4 0,0" fill="url(#rose)" opacity="0.95"/>
+        <path d="M0,0 Q-55,40 -78,72 Q-32,78 -18,40 Q-6,12 0,0" fill="url(#rose)" opacity="0.85"/>
+        <path d="M0,0 Q65,-50 95,-18 Q105,18 55,12 Q18,4 0,0" fill="url(#rose)" opacity="0.95"/>
+        <path d="M0,0 Q55,40 78,72 Q32,78 18,40 Q6,12 0,0" fill="url(#rose)" opacity="0.85"/>
+        <ellipse cx="0" cy="8" rx="3" ry="32" fill="#fff" opacity="0.9"/>
+      </g>
+      <polygon points="400,120 320,620 480,620" fill="url(#rose)" opacity="0.1"/>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.4"/></svg>`,
+
+    'gallery-wide': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#0a0608"/>
+      <rect x="0" y="580" width="800" height="220" fill="#050305"/>
+      <rect x="0" y="578" width="800" height="2" fill="rgba(255,180,180,0.2)"/>
+      ${[80, 280, 480, 660].map((x, i) => `
+        <rect x="${x-50}" y="${160 + i * 5}" width="120" height="180" fill="#000" stroke="#1a1015" stroke-width="2"/>
+        <ellipse cx="${x+10}" cy="${250 + i * 5}" rx="40" ry="30" fill="url(#rose)" opacity="0.5"/>
+      `).join('')}
+      <polygon points="160,160 100,580 220,580" fill="url(#rose)" opacity="0.04"/>
+      <polygon points="360,160 300,580 420,580" fill="url(#rose)" opacity="0.06"/>
+      <polygon points="560,160 500,580 620,580" fill="url(#rose)" opacity="0.04"/>
+      <polygon points="760,160 700,580 820,580" fill="url(#rose)" opacity="0.04"/>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.3"/></svg>`,
+
+    'photobooth-printed': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#0a0608"/>${stars(20, seed)}
+      <ellipse cx="400" cy="400" rx="320" ry="280" fill="url(#rose)" opacity="0.2" filter="url(#bigGlow)"/>
+      <!-- Stack of polaroids -->
+      <g transform="translate(280 380) rotate(-12)">
+        <rect x="-80" y="-100" width="160" height="200" fill="#fff" opacity="0.9"/>
+        <rect x="-65" y="-85" width="130" height="130" fill="#1a0a0e"/>
+        <ellipse cx="0" cy="-20" rx="50" ry="40" fill="url(#rose)" opacity="0.7"/>
+        <text x="0" y="80" font-family="serif" font-style="italic" font-size="12" fill="#3a1818" text-anchor="middle">BE[X]YOND</text>
+      </g>
+      <g transform="translate(400 380) rotate(5)">
+        <rect x="-80" y="-100" width="160" height="200" fill="#fff"/>
+        <rect x="-65" y="-85" width="130" height="130" fill="#1a0a0e"/>
+        <ellipse cx="0" cy="-20" rx="50" ry="40" fill="url(#rose)" opacity="0.85"/>
+        <g transform="translate(0 -20) scale(0.3)">
+          <path d="M0,0 Q-55,-42 -80,-15 Q-90,18 -45,12 Q-15,5 0,0" fill="url(#rose)"/>
+          <path d="M0,0 Q55,-42 80,-15 Q90,18 45,12 Q15,5 0,0" fill="url(#rose)"/>
+        </g>
+        <text x="0" y="80" font-family="serif" font-style="italic" font-size="14" fill="#3a1818" text-anchor="middle">become a light</text>
+      </g>
+      <g transform="translate(520 380) rotate(15)">
+        <rect x="-80" y="-100" width="160" height="200" fill="#fff" opacity="0.9"/>
+        <rect x="-65" y="-85" width="130" height="130" fill="#1a0a0e"/>
+        <ellipse cx="0" cy="-20" rx="50" ry="40" fill="url(#rose)" opacity="0.6"/>
+        <text x="0" y="80" font-family="serif" font-style="italic" font-size="12" fill="#3a1818" text-anchor="middle">22.06.2026</text>
+      </g>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.3"/></svg>`,
+
+    'charity-handover': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#0a0608"/>${stars(25, seed)}
+      <ellipse cx="400" cy="500" rx="400" ry="200" fill="url(#rose)" opacity="0.2" filter="url(#bigGlow)"/>
+      <!-- Grid of small gift boxes -->
+      ${[0,1,2,3,4,5].map(i => {
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        const x = 200 + col * 200;
+        const y = 380 + row * 120;
+        return `<g transform="translate(${x} ${y})">
+          <rect x="-50" y="-40" width="100" height="80" fill="#241015" stroke="rgba(255,200,200,0.4)"/>
+          <rect x="-50" y="-40" width="100" height="20" fill="#3a151c"/>
+          <rect x="-5" y="-40" width="10" height="80" fill="rgba(255,200,200,0.8)"/>
+          <rect x="-50" y="-12" width="100" height="3" fill="rgba(255,200,200,0.8)"/>
+          <ellipse cx="0" cy="-40" rx="14" ry="6" fill="rgba(255,180,180,0.9)"/>
+        </g>`;
+      }).join('')}
+      <text x="400" y="170" font-family="serif" font-style="italic" font-size="38" fill="url(#rose)" text-anchor="middle">26 Hopes</text>
+      <text x="400" y="200" font-family="sans-serif" font-size="10" fill="#ff8a8a" text-anchor="middle" letter-spacing="5">DELIVERED</text>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.4"/></svg>`,
+
+    'social-screenshot': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#0a0608"/>${stars(20, seed)}
+      <ellipse cx="400" cy="400" rx="350" ry="320" fill="url(#rose)" opacity="0.15" filter="url(#bigGlow)"/>
+      <!-- Phone mockup with feed -->
+      <g transform="translate(400 400)">
+        <rect x="-140" y="-300" width="280" height="600" rx="36" fill="#000" stroke="#2a1518" stroke-width="3"/>
+        <rect x="-128" y="-288" width="256" height="576" rx="28" fill="#080306"/>
+        <rect x="-30" y="-288" width="60" height="20" rx="10" fill="#0a0608"/>
+        <!-- Tweet 1 -->
+        <g transform="translate(0 -200)">
+          <rect x="-118" y="-50" width="236" height="100" fill="rgba(255,255,255,0.03)" stroke="var(--line)"/>
+          <circle cx="-95" cy="-25" r="14" fill="url(#rose)"/>
+          <text x="-75" y="-25" font-family="sans-serif" font-size="9" fill="#fff" font-weight="600">whiterose.vn</text>
+          <text x="-75" y="-12" font-family="sans-serif" font-size="8" fill="#999">2h · BE[X]YOND</text>
+          <text x="-95" y="10" font-family="serif" font-style="italic" font-size="9" fill="#ccc">"From a single light..."</text>
+          <text x="-95" y="28" font-family="sans-serif" font-size="7" fill="#ff8a8a">#BEXYOND_CuongBach</text>
+          <text x="-95" y="42" font-family="sans-serif" font-size="7" fill="#666">♡ 12.4K  ↻ 4.8K  💬 892</text>
+        </g>
+        <!-- Tweet 2 -->
+        <g transform="translate(0 -60)">
+          <rect x="-118" y="-50" width="236" height="120" fill="rgba(255,255,255,0.03)" stroke="var(--line)"/>
+          <circle cx="-95" cy="-25" r="14" fill="rgba(255,140,140,0.6)"/>
+          <text x="-75" y="-25" font-family="sans-serif" font-size="9" fill="#fff" font-weight="600">fan_lẻ_001</text>
+          <text x="-75" y="-12" font-family="sans-serif" font-size="8" fill="#999">5h · Reply</text>
+          <text x="-95" y="10" font-family="serif" font-style="italic" font-size="9" fill="#ccc">"Happy birthday Cường!"</text>
+          <ellipse cx="0" cy="40" rx="80" ry="18" fill="url(#rose)" opacity="0.3"/>
+          <text x="-95" y="58" font-family="sans-serif" font-size="7" fill="#666">♡ 5.2K  ↻ 1.1K</text>
+        </g>
+        <!-- Bottom indicator -->
+        <text x="0" y="265" font-family="sans-serif" font-size="8" fill="#ff8a8a" text-anchor="middle" letter-spacing="3">TOP 5 TRENDING VN</text>
+      </g>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.25"/></svg>`,
+
+    'graffiti-process': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#1a1216"/>
+      <g opacity="0.4"><rect x="0" y="200" width="800" height="3" fill="#0c080a"/><rect x="0" y="500" width="800" height="3" fill="#0c080a"/></g>
+      <!-- Partially-finished mural -->
+      <g transform="translate(400 400)">
+        <ellipse cx="0" cy="0" rx="280" ry="220" fill="url(#rose)" opacity="0.2" filter="url(#bigGlow)"/>
+        <!-- Sketch lines on left side -->
+        <path d="M0,0 Q-100,-90 -150,-30 Q-170,25 -85,20 Q-30,10 0,0" fill="none" stroke="rgba(255,140,140,0.6)" stroke-width="2"/>
+        <path d="M0,0 Q-85,65 -125,120 Q-60,135 -30,65 Q-12,18 0,0" fill="none" stroke="rgba(255,140,140,0.5)" stroke-width="2"/>
+        <!-- Painted right side -->
+        <path d="M0,0 Q100,-90 150,-30 Q170,25 85,20 Q30,10 0,0" fill="url(#rose)" opacity="0.9"/>
+        <path d="M0,0 Q85,65 125,120 Q60,135 30,65 Q12,18 0,0" fill="url(#rose)" opacity="0.85"/>
+        <ellipse cx="0" cy="10" rx="4" ry="50" fill="#fff" opacity="0.7"/>
+      </g>
+      <!-- Spray cans on ground -->
+      <g transform="translate(120 700)">
+        <rect x="0" y="-50" width="20" height="60" rx="2" fill="#1a0608" stroke="rgba(255,180,180,0.4)"/>
+        <rect x="0" y="-60" width="20" height="12" rx="2" fill="rgba(255,140,140,0.8)"/>
+      </g>
+      <g transform="translate(660 690) rotate(15)">
+        <rect x="0" y="-50" width="20" height="60" rx="2" fill="#1a0608" stroke="rgba(255,180,180,0.4)"/>
+        <rect x="0" y="-60" width="20" height="12" rx="2" fill="rgba(255,140,140,0.8)"/>
+      </g>
+      <text x="400" y="730" font-family="sans-serif" font-size="9" fill="#ff8a8a" text-anchor="middle" letter-spacing="4">DAY 3 OF 8</text>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.35"/></svg>`,
+
+    'fanbook-pages': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#080608"/>${stars(15, seed)}
+      <ellipse cx="400" cy="400" rx="400" ry="300" fill="url(#rose)" opacity="0.15" filter="url(#bigGlow)"/>
+      <!-- Stack of books -->
+      <g transform="translate(400 480)">
+        <ellipse cx="0" cy="180" rx="280" ry="15" fill="#000" opacity="0.6"/>
+        <rect x="-220" y="-150" width="440" height="40" rx="3" fill="#1a0508"/>
+        <rect x="-218" y="-149" width="436" height="38" rx="2" fill="#241015" stroke="rgba(255,180,180,0.2)"/>
+        <text x="0" y="-120" font-family="serif" font-size="13" fill="#ffc6c6" text-anchor="middle" letter-spacing="2">— BE[X]YOND vol.1 —</text>
+        <rect x="-200" y="-100" width="400" height="45" rx="3" fill="#1a0508"/>
+        <rect x="-198" y="-99" width="396" height="43" rx="2" fill="#3a1820" stroke="rgba(255,180,180,0.25)"/>
+        <text x="0" y="-65" font-family="serif" font-size="14" fill="#fff" text-anchor="middle" letter-spacing="2">The Light Archive</text>
+        <rect x="-230" y="-50" width="460" height="50" rx="3" fill="#1a0508"/>
+        <rect x="-228" y="-49" width="456" height="48" rx="2" fill="#241015" stroke="rgba(255,180,180,0.3)"/>
+        <text x="0" y="-15" font-family="serif" font-style="italic" font-size="16" fill="#fff" text-anchor="middle">Beyond with Cường Bạch</text>
+        <!-- Top book cover -->
+        <rect x="-180" y="0" width="360" height="180" rx="2" fill="#241015" stroke="rgba(255,180,180,0.4)" stroke-width="2"/>
+        <ellipse cx="0" cy="90" rx="100" ry="60" fill="url(#rose)" opacity="0.5" filter="url(#bigGlow)"/>
+        <g transform="translate(0 90) scale(0.4)">
+          <path d="M0,0 Q-55,-42 -80,-15 Q-90,18 -45,12 Q-15,5 0,0" fill="url(#rose)"/>
+          <path d="M0,0 Q55,-42 80,-15 Q90,18 45,12 Q15,5 0,0" fill="url(#rose)"/>
+        </g>
+        <text x="0" y="35" font-family="serif" font-size="28" font-weight="500" fill="#fff" text-anchor="middle">BE<tspan fill="#ff8a8a" font-style="italic">[X]</tspan>YOND</text>
+        <text x="0" y="160" font-family="sans-serif" font-size="8" fill="#ff8a8a" text-anchor="middle" letter-spacing="3">SPECIAL EDITION · 26 / 100</text>
+      </g>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.3"/></svg>`,
+
+    'cafe-decoration': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#0e0608"/>
+      <!-- Wall with banner -->
+      <rect x="0" y="0" width="800" height="500" fill="#160a0c"/>
+      <rect x="100" y="80" width="600" height="240" fill="#000" stroke="rgba(255,180,180,0.3)" stroke-width="2"/>
+      <rect x="120" y="100" width="560" height="200" fill="#0a0306"/>
+      <ellipse cx="400" cy="200" rx="280" ry="100" fill="url(#rose)" opacity="0.4" filter="url(#bigGlow)"/>
+      <text x="400" y="170" font-family="serif" font-size="56" font-weight="500" fill="#fff" text-anchor="middle" letter-spacing="3">BE<tspan fill="#ff8a8a" font-style="italic">[X]</tspan>YOND</text>
+      <text x="400" y="210" font-family="serif" font-style="italic" font-size="18" fill="#ffc6c6" text-anchor="middle">Beyond with Cường Bạch</text>
+      <text x="400" y="250" font-family="sans-serif" font-size="10" fill="#999" text-anchor="middle" letter-spacing="6">CAFÉ DAY · 22.06.2026</text>
+      <!-- Table -->
+      <rect x="0" y="500" width="800" height="300" fill="#1a0d12"/>
+      <rect x="0" y="498" width="800" height="3" fill="rgba(255,180,180,0.2)"/>
+      <!-- Cups arranged -->
+      ${[150, 320, 500, 660].map((x, i) => `
+        <g transform="translate(${x} 580)">
+          <ellipse cx="0" cy="80" rx="55" ry="8" fill="#000" opacity="0.5"/>
+          <path d="M-40,-30 L40,-30 L32,80 L-32,80 Z" fill="#fff" opacity="0.95"/>
+          <ellipse cx="0" cy="-30" rx="40" ry="7" fill="#1a0608"/>
+          <path d="M-37,10 L37,10 L30,60 L-30,60 Z" fill="#1a0608"/>
+          <text x="0" y="35" font-family="serif" font-size="10" font-weight="500" fill="#fff" text-anchor="middle">BE[X]YOND</text>
+        </g>
+      `).join('')}
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.35"/></svg>`,
+
+    'event-crowd': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#0a0608"/>${stars(30, seed)}
+      <ellipse cx="400" cy="400" rx="400" ry="280" fill="url(#rose)" opacity="0.25" filter="url(#bigGlow)"/>
+      <!-- Stage with banner -->
+      <rect x="200" y="100" width="400" height="180" fill="#000" stroke="rgba(255,180,180,0.4)" stroke-width="2"/>
+      <text x="400" y="180" font-family="serif" font-size="44" font-weight="500" fill="#fff" text-anchor="middle">BE<tspan fill="#ff8a8a" font-style="italic">[X]</tspan>YOND</text>
+      <text x="400" y="220" font-family="serif" font-style="italic" font-size="14" fill="#ffc6c6" text-anchor="middle">Birthday Picnic Day</text>
+      <!-- Crowd of people -->
+      <g opacity="0.7" fill="#000">
+        ${[60, 130, 200, 270, 340, 410, 480, 550, 620, 690, 750].map((x, i) => 
+          `<ellipse cx="${x}" cy="${550 + (i % 3) * 30}" rx="${35 + (i % 4) * 5}" ry="${55 + (i % 3) * 8}"/>`
+        ).join('')}
+      </g>
+      <!-- Phone/lightstick lights -->
+      <g fill="#ffd0d4" opacity="0.85">
+        ${[60, 130, 200, 270, 340, 410, 480, 550, 620, 690, 750].map((x, i) => 
+          `<circle cx="${x}" cy="${500 + (i % 3) * 30}" r="2.5"/>`
+        ).join('')}
+      </g>
+      <!-- Light glow from crowd lights -->
+      <g fill="url(#rose)" opacity="0.4">
+        ${[60, 200, 340, 480, 620, 750].map((x, i) => 
+          `<circle cx="${x}" cy="${500 + (i % 3) * 30}" r="20"/>`
+        ).join('')}
+      </g>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.3"/></svg>`,
+
+    'stream-chart': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#0a0608"/>${stars(20, seed)}
+      <ellipse cx="400" cy="400" rx="380" ry="320" fill="url(#rose)" opacity="0.15" filter="url(#bigGlow)"/>
+      <!-- Chart axes -->
+      <g stroke="rgba(255,255,255,0.1)" stroke-width="1">
+        <line x1="100" y1="600" x2="700" y2="600"/>
+        <line x1="100" y1="200" x2="100" y2="600"/>
+        <line x1="100" y1="300" x2="700" y2="300" stroke-dasharray="3,3"/>
+        <line x1="100" y1="400" x2="700" y2="400" stroke-dasharray="3,3"/>
+        <line x1="100" y1="500" x2="700" y2="500" stroke-dasharray="3,3"/>
+      </g>
+      <!-- Rising line chart -->
+      <path d="M100,580 L180,560 L260,530 L340,490 L420,440 L500,380 L580,310 L660,240" stroke="url(#rose)" stroke-width="3" fill="none"/>
+      <!-- Area under line -->
+      <path d="M100,580 L180,560 L260,530 L340,490 L420,440 L500,380 L580,310 L660,240 L660,600 L100,600 Z" fill="url(#rose)" opacity="0.2"/>
+      <!-- Data points -->
+      <g fill="#fff">
+        <circle cx="100" cy="580" r="4"/><circle cx="180" cy="560" r="4"/>
+        <circle cx="260" cy="530" r="4"/><circle cx="340" cy="490" r="4"/>
+        <circle cx="420" cy="440" r="4"/><circle cx="500" cy="380" r="4"/>
+        <circle cx="580" cy="310" r="4"/><circle cx="660" cy="240" r="6" fill="#ff5a6a"/>
+      </g>
+      <!-- Glow on last point -->
+      <circle cx="660" cy="240" r="20" fill="url(#rose)" opacity="0.7"/>
+      <text x="660" y="220" font-family="serif" font-size="16" font-style="italic" fill="#fff" text-anchor="middle">487,920</text>
+      <text x="660" y="200" font-family="sans-serif" font-size="9" fill="#ff8a8a" text-anchor="middle" letter-spacing="3">STREAMS · TODAY</text>
+      <text x="400" y="140" font-family="serif" font-style="italic" font-size="22" fill="#fff" text-anchor="middle">Playlist for Cường</text>
+      <text x="400" y="165" font-family="sans-serif" font-size="9" fill="#ff8a8a" text-anchor="middle" letter-spacing="3">SPOTIFY · 60 DAYS</text>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.3"/></svg>`,
+
+    'messbook-letters': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${DEFS}
+      <rect width="800" height="800" fill="#0a0608"/>${stars(25, seed)}
+      <ellipse cx="400" cy="400" rx="400" ry="320" fill="url(#rose)" opacity="0.18" filter="url(#bigGlow)"/>
+      <!-- Scattered envelopes and letters -->
+      <g transform="translate(180 250) rotate(-15)">
+        <rect x="-70" y="-50" width="140" height="100" fill="#f5ebe5"/>
+        <path d="M-70,-50 L0,-10 L70,-50" stroke="#5a3a3f" fill="none"/>
+        <circle cx="50" cy="35" r="10" fill="#ff5a6a"/>
+      </g>
+      <g transform="translate(620 250) rotate(20)">
+        <rect x="-70" y="-50" width="140" height="100" fill="#f5ebe5"/>
+        <path d="M-70,-50 L0,-10 L70,-50" stroke="#5a3a3f" fill="none"/>
+        <circle cx="50" cy="35" r="10" fill="#ff5a6a"/>
+      </g>
+      <g transform="translate(150 600) rotate(8)">
+        <rect x="-90" y="-60" width="180" height="120" fill="#f0e6e0"/>
+        <g stroke="#5a3a3f" stroke-width="0.5" opacity="0.5">
+          ${[-40, -20, 0, 20, 40].map(y => `<line x1="-75" y1="${y}" x2="${y > 30 ? 30 : 75}" y2="${y}"/>`).join('')}
+        </g>
+      </g>
+      <g transform="translate(650 600) rotate(-10)">
+        <rect x="-90" y="-60" width="180" height="120" fill="#f0e6e0"/>
+        <g stroke="#5a3a3f" stroke-width="0.5" opacity="0.5">
+          ${[-40, -20, 0, 20, 40].map(y => `<line x1="-75" y1="${y}" x2="${y > 30 ? 30 : 75}" y2="${y}"/>`).join('')}
+        </g>
+      </g>
+      <!-- Central messbook -->
+      <g transform="translate(400 420)">
+        <ellipse cx="0" cy="120" rx="180" ry="12" fill="#000" opacity="0.6"/>
+        <rect x="-160" y="-110" width="320" height="220" rx="3" fill="#3a1820" stroke="rgba(255,180,180,0.4)" stroke-width="2"/>
+        <ellipse cx="0" cy="0" rx="120" ry="80" fill="url(#rose)" opacity="0.5" filter="url(#bigGlow)"/>
+        <g transform="translate(0 0) scale(0.5)">
+          <path d="M0,0 Q-65,-50 -95,-18 Q-105,18 -55,12 Q-18,4 0,0" fill="url(#rose)"/>
+          <path d="M0,0 Q65,-50 95,-18 Q105,18 55,12 Q18,4 0,0" fill="url(#rose)"/>
+        </g>
+        <text x="0" y="-50" font-family="serif" font-size="24" font-weight="500" fill="#fff" text-anchor="middle" letter-spacing="2">BE<tspan fill="#ff8a8a" font-style="italic">[X]</tspan>YOND</text>
+        <text x="0" y="80" font-family="serif" font-style="italic" font-size="13" fill="#ffc6c6" text-anchor="middle">Letters from 14 countries</text>
+      </g>
+      <rect width="800" height="800" fill="url(#darkBottom)" opacity="0.3"/></svg>`,
+  };
+  return makeSVG(variants[kind] || variants['gallery-detail']);
+}
+
+// Build a small library of variant images keyed by name
+const VARIANTS = {
+  ledAngle1: svgVariant(101, 'led-angle1'),
+  ledCrowd: svgVariant(102, 'led-crowd'),
+  galleryDetail: svgVariant(103, 'gallery-detail'),
+  galleryWide: svgVariant(104, 'gallery-wide'),
+  photoboothPrinted: svgVariant(105, 'photobooth-printed'),
+  charityHandover: svgVariant(106, 'charity-handover'),
+  socialScreenshot: svgVariant(107, 'social-screenshot'),
+  graffitiProcess: svgVariant(108, 'graffiti-process'),
+  fanbookPages: svgVariant(109, 'fanbook-pages'),
+  cafeDecoration: svgVariant(110, 'cafe-decoration'),
+  eventCrowd: svgVariant(111, 'event-crowd'),
+  streamChart: svgVariant(112, 'stream-chart'),
+  messbookLetters: svgVariant(113, 'messbook-letters'),
+};
+
+// ============ PROJECTS DATA ============
+const FALLBACK_PROJECTS = [
+  {
+    id: 'p01', img: IMG.led_hanoi,
+    type: 'LED', title: 'Light Up Hanoi',
+    by: 'Whiterose VN', actor: 'FC', status: 'live',
+    desc: 'LED billboard tại 3 vị trí trung tâm Hà Nội — Vincom Bà Triệu, Lotte Liễu Giai, AEON Long Biên — phát liên tục trong 7 ngày trước sinh nhật. Mỗi vòng phát 30 giây với KV chính của BE[X]YOND.',
+    region: 'Hà Nội, VN', date: '17–23.06.2026', budget: '35,000,000 ₫',
+    target: '~120,000 lượt tiếp cận / ngày', link: '#',
+    gallery: [
+      { src: IMG.led_hanoi, caption: 'Phối cảnh LED Vincom Bà Triệu — góc trung tâm' },
+      { src: VARIANTS.ledAngle1, caption: 'LED Lotte Liễu Giai — vòng phát 20:00' },
+      { src: VARIANTS.ledCrowd, caption: 'Tối D-Day · fan tập trung tại điểm phát' },
+      { src: VARIANTS.galleryWide, caption: 'Toàn cảnh phố Bà Triệu khi LED active' },
+    ]
+  },
+  {
+    id: 'p02', img: IMG.exhibition,
+    type: 'Exhibition', title: 'Threads of Light',
+    by: 'FS White Petals', actor: 'FS', status: 'confirmed',
+    desc: 'Triển lãm offline tổng hợp 80+ bức ảnh từ fansite kết hợp tranh fan-made. Mở cửa miễn phí 2 ngày tại TP.HCM, có khu vực photobooth & lưu bút.',
+    region: 'TP.HCM, VN', date: '21–22.06.2026', budget: '18,000,000 ₫',
+    target: '~500 khách / 2 ngày', link: '#',
+    gallery: [
+      { src: IMG.exhibition, caption: 'Tổng quan không gian triển lãm' },
+      { src: VARIANTS.galleryDetail, caption: 'Khung tranh trung tâm — cánh bướm signature' },
+      { src: VARIANTS.galleryWide, caption: 'Bốn khung trưng bày song song' },
+      { src: VARIANTS.eventCrowd, caption: 'Ngày đầu mở cửa · check-in của khách' },
+    ]
+  },
+  {
+    id: 'p03', img: IMG.photobooth,
+    type: 'Photobooth', title: 'Become a Light',
+    by: 'FC Sài Gòn', actor: 'FC', status: 'confirmed',
+    desc: 'Photobooth tương tác với 6 frame BE[X]YOND khác nhau, in tại chỗ làm quà cho fan offline. Đặt tại Café Đường Sách trong 1 ngày sinh nhật.',
+    region: 'TP.HCM, VN', date: '22.06.2026', budget: '8,500,000 ₫',
+    target: '300 lượt in', link: '#',
+    gallery: [
+      { src: IMG.photobooth, caption: 'Photobooth setup hoàn chỉnh' },
+      { src: VARIANTS.photoboothPrinted, caption: 'Ảnh polaroid in cho fan' },
+      { src: VARIANTS.eventCrowd, caption: 'Hàng fan check-in 22/06' },
+    ]
+  },
+  {
+    id: 'p04', img: IMG.charity,
+    type: 'Charity', title: '26 Hopes',
+    by: 'Charity Team', actor: 'FC', status: 'active',
+    desc: 'Trao 26 phần quà cho trẻ em mồ côi tại mái ấm An Phú — gồm sách, đồ dùng học tập, và quỹ học bổng dài hạn. Ghi hình tư liệu trao trực tiếp.',
+    region: 'TP.HCM, VN', date: '15.06.2026', budget: '32,000,000 ₫',
+    target: '26 trẻ em + 1 mái ấm', link: '#',
+    gallery: [
+      { src: IMG.charity, caption: 'Các phần quà được chuẩn bị' },
+      { src: VARIANTS.charityHandover, caption: 'Ngày trao quà tại mái ấm An Phú' },
+      { src: VARIANTS.galleryWide, caption: 'Đại diện team & các em nhỏ' },
+    ]
+  },
+  {
+    id: 'p05', img: IMG.messbook,
+    type: 'Messbook', title: 'Letters Beyond',
+    by: 'FS Roseline', actor: 'FS', status: 'active',
+    desc: 'Messbook tổng hợp 120+ lá thư fan từ 14 quốc gia. In 26 bản đặc biệt — bìa cứng, foil rosé, kèm bookmark — trao Cường ngày sinh nhật.',
+    region: 'Quốc tế', date: '20.06.2026', budget: '12,000,000 ₫',
+    target: '120+ thư · 26 bản in', link: '#',
+    gallery: [
+      { src: IMG.messbook, caption: 'Cuốn messbook bản đặc biệt' },
+      { src: VARIANTS.messbookLetters, caption: 'Một số trong 120+ lá thư fan gửi về' },
+      { src: VARIANTS.fanbookPages, caption: 'Bản in 26 cuốn limited' },
+    ]
+  },
+  {
+    id: 'p06', img: IMG.stream,
+    type: 'Stream', title: 'Playlist for Cường',
+    by: 'Stream Team', actor: 'FC', status: 'live',
+    desc: 'Playlist Spotify chính thức 26 ca khúc của Cường + các bài hợp tone. Đẩy chỉ số stream xuyên suốt campaign, mục tiêu Top 50 Spotify Việt Nam.',
+    region: 'Toàn cầu', date: '20.05–25.07.2026', budget: '2,000,000 ₫',
+    target: '500,000 streams', link: '#',
+    gallery: [
+      { src: IMG.stream, caption: 'Playlist cover · Spotify' },
+      { src: VARIANTS.streamChart, caption: 'Biểu đồ tăng trưởng streams · 60 ngày' },
+      { src: VARIANTS.socialScreenshot, caption: 'Mention trên social · Twitter' },
+    ]
+  },
+  {
+    id: 'p07', img: IMG.led_seoul,
+    type: 'LED', title: 'Light Beyond Borders',
+    by: 'Intl Fandom', actor: 'FC', status: 'pending',
+    desc: 'LED billboard tại Gangnam Station Exit 11, Seoul. Phát 3 ngày trước Debut Day, đồng bộ slogan UPRIZE. Lần đầu Whiterose có project quốc tế quy mô lớn.',
+    region: 'Seoul, KR', date: '22–24.06.2026', budget: '95,000,000 ₫',
+    target: 'Phủ sóng quốc tế', link: '#',
+    gallery: [
+      { src: IMG.led_seoul, caption: 'LED Gangnam Station Exit 11' },
+      { src: VARIANTS.ledAngle1, caption: 'Góc nhìn từ phía bên kia đường' },
+      { src: VARIANTS.ledCrowd, caption: 'Người qua đường vào giờ cao điểm' },
+      { src: VARIANTS.galleryWide, caption: 'Cảnh đêm khu Gangnam' },
+    ]
+  },
+  {
+    id: 'p08', img: IMG.igads,
+    type: 'Social Ads', title: 'Beyond Stories Ads',
+    by: 'Fan lẻ (15 người)', actor: 'Individual', status: 'active',
+    desc: 'Boost 5 bài quan trọng trên IG Stories & Threads — air campaign, công bố fandom, D-Day, Debut Day, MV. Mục tiêu reach hơn 500K trong 60 ngày campaign.',
+    region: 'Toàn cầu', date: '16.05–23.06.2026', budget: '5,000,000 ₫',
+    target: '500K+ reach', link: '#',
+    gallery: [
+      { src: IMG.igads, caption: 'Mockup IG Story sponsored ad' },
+      { src: VARIANTS.socialScreenshot, caption: 'Bài đăng lên trending Twitter' },
+      { src: VARIANTS.streamChart, caption: 'Báo cáo reach · 60 ngày' },
+    ]
+  },
+  {
+    id: 'p09', img: IMG.graffiti,
+    type: 'Graffiti', title: 'Butterfly Wall',
+    by: 'Street Art Team', actor: 'FS', status: 'active',
+    desc: 'Mural cánh bướm 4×6m hợp tác họa sĩ địa phương tại quán cà phê An Phú. Ghi hình quá trình vẽ thành behind-the-scene video.',
+    region: 'TP.HCM, VN', date: '01–10.06.2026', budget: '15,000,000 ₫',
+    target: 'Mural permanent + video', link: '#',
+    gallery: [
+      { src: IMG.graffiti, caption: 'Mural hoàn thiện · ngày 10/06' },
+      { src: VARIANTS.graffitiProcess, caption: 'Day 3 of 8 · giai đoạn fill' },
+      { src: VARIANTS.galleryDetail, caption: 'Chi tiết cánh bướm trung tâm' },
+    ]
+  },
+  {
+    id: 'p10', img: IMG.qa,
+    type: 'Social', title: 'Tâm sự cùng Cường',
+    by: 'Whiterose VN', actor: 'FC', status: 'confirmed',
+    desc: 'Chuỗi 7 đêm Q&A live trên Threads, mỗi đêm một chủ đề trong hành trình: đốm sáng đầu tiên · ánh sáng hội tụ · cánh bướm · và lời chúc.',
+    region: 'Online', date: '15–21.06.2026', budget: '—',
+    target: '7 đêm live · 1500+ tham gia', link: '#',
+    gallery: [
+      { src: IMG.qa, caption: 'Banner đêm live · chủ đề 1' },
+      { src: VARIANTS.socialScreenshot, caption: 'Threads · Q&A đêm 4' },
+      { src: VARIANTS.streamChart, caption: 'Tổng lượt tham gia · 7 đêm' },
+    ]
+  },
+  {
+    id: 'p11', img: IMG.fanbook,
+    type: 'Fanbook', title: 'The Light Archive',
+    by: 'Editorial Team', actor: 'FS', status: 'active',
+    desc: 'Photobook 120 trang gồm ảnh fansite, interview, thư fan, và recap journey của Cường. Bản đặc biệt 100 cuốn cho fan đăng ký sớm.',
+    region: 'VN + Quốc tế', date: '18.06.2026', budget: '22,000,000 ₫',
+    target: '100 bản đặc biệt', link: '#',
+    gallery: [
+      { src: IMG.fanbook, caption: 'Trang đôi sample' },
+      { src: VARIANTS.fanbookPages, caption: 'Stack 26/100 bản đặc biệt' },
+      { src: VARIANTS.galleryDetail, caption: 'Bookmark đính kèm' },
+    ]
+  },
+  {
+    id: 'p12', img: IMG.cafe,
+    type: 'Offline Event', title: 'Beyond Café Day',
+    by: 'FC HN + SG', actor: 'FC', status: 'confirmed',
+    desc: 'Cup-sleeve event đồng thời tại 2 quán cà phê đối tác — Hidden Café (HN) & Tea Shop Đường Sách (SG). Miễn phí cup sleeve BE[X]YOND cho khách check-in.',
+    region: 'HN + SG, VN', date: '22.06.2026', budget: '6,000,000 ₫',
+    target: '500 cup sleeves', link: '#',
+    gallery: [
+      { src: IMG.cafe, caption: 'Cup-sleeve thiết kế chính' },
+      { src: VARIANTS.cafeDecoration, caption: 'Setup Hidden Café · Hà Nội' },
+      { src: VARIANTS.eventCrowd, caption: 'Fan check-in cả hai điểm' },
+    ]
+  },
+  {
+    id: 'p13', img: IMG.exhibition,
+    type: 'Exhibition', title: 'Mini Gallery Hà Nội',
+    by: 'FS Pink Lily', actor: 'FS', status: 'pending',
+    desc: 'Mini-exhibition tại Café Manzi, trưng bày bộ ảnh "26 góc nhìn của Cường" trong suốt 1 tuần. Có sổ lưu bút + photobook đọc tại chỗ.',
+    region: 'Hà Nội, VN', date: '17–23.06.2026', budget: '7,500,000 ₫',
+    target: '300 lượt khách', link: '#',
+    gallery: [
+      { src: IMG.exhibition, caption: 'Layout không gian Manzi' },
+      { src: VARIANTS.galleryWide, caption: '4 góc trưng bày · "26 views"' },
+      { src: VARIANTS.galleryDetail, caption: 'Một góc trưng bày chi tiết' },
+    ]
+  },
+  {
+    id: 'p14', img: IMG.charity,
+    type: 'Charity', title: 'Sách cho em',
+    by: 'FC Đà Nẵng', actor: 'FC', status: 'active',
+    desc: 'Quyên góp sách cho thư viện trường THCS vùng cao Quảng Nam — 500 cuốn sách + 1 góc đọc mang tên "Light Corner".',
+    region: 'Quảng Nam, VN', date: '10.06.2026', budget: '8,000,000 ₫',
+    target: '500 sách · 1 thư viện', link: '#',
+    gallery: [
+      { src: IMG.charity, caption: 'Sách đã đóng gói' },
+      { src: VARIANTS.charityHandover, caption: 'Trao tặng tại thư viện' },
+      { src: VARIANTS.galleryDetail, caption: 'Light Corner đã hoàn thiện' },
+    ]
+  },
+  {
+    id: 'p15', img: IMG.igads,
+    type: 'Social Ads', title: 'Twitter Trending Push',
+    by: 'Hashtag Squad', actor: 'FC', status: 'confirmed',
+    desc: 'Push 4 hashtag chính lên Top Trending Twitter VN: #BEXYOND_CuongBach (D-Day), #CuongBach26 (sinh nhật), #UPRIZE_Debut (debut), #BeyondWithCuongBach.',
+    region: 'Việt Nam', date: '23.06 · 25.06 · 16.07', budget: '—',
+    target: 'Top 5 Trending VN', link: '#',
+    gallery: [
+      { src: IMG.igads, caption: 'Booking các tài khoản tham gia' },
+      { src: VARIANTS.socialScreenshot, caption: 'Hashtag đạt Top 3 Trending VN' },
+      { src: VARIANTS.streamChart, caption: 'Lượng mention theo giờ' },
+    ]
+  },
+  {
+    id: 'p16', img: IMG.stream,
+    type: 'Stream', title: 'MV Debut Stream Marathon',
+    by: 'Stream Team Global', actor: 'FC', status: 'pending',
+    desc: 'Tổ chức 7 ngày stream marathon cho MV Debut sau khi release. Có server Discord riêng, hướng dẫn stream chuẩn, leaderboard top streamer.',
+    region: 'Toàn cầu', date: '16–23.07.2026', budget: '—',
+    target: '5M views first week', link: '#',
+    gallery: [
+      { src: IMG.stream, caption: 'Banner stream marathon' },
+      { src: VARIANTS.streamChart, caption: 'Views tracking · 7 ngày' },
+      { src: VARIANTS.socialScreenshot, caption: 'Discord server với 5K+ members' },
+    ]
+  },
+  {
+    id: 'p17', img: IMG.photobooth,
+    type: 'Photobooth', title: 'Polaroid Wall HN',
+    by: 'Fan lẻ', actor: 'Individual', status: 'pending',
+    desc: 'Tường polaroid 4×3m trưng bày 200 ảnh Cường do fan gửi đến, đặt tại sự kiện offline ngày 22/06. Mỗi fan tham gia được nhận 1 polaroid mang về.',
+    region: 'Hà Nội, VN', date: '22.06.2026', budget: '4,500,000 ₫',
+    target: '200 polaroid', link: '#',
+    gallery: [
+      { src: IMG.photobooth, caption: 'Tường polaroid hoàn thiện' },
+      { src: VARIANTS.photoboothPrinted, caption: 'Polaroid in tặng cho fan' },
+      { src: VARIANTS.eventCrowd, caption: 'Fan tham quan tường ảnh' },
+    ]
+  },
+  {
+    id: 'p18', img: IMG.messbook,
+    type: 'Messbook', title: '26 Postcards Project',
+    by: 'FS Sunshine', actor: 'FS', status: 'active',
+    desc: 'Bộ 26 postcard thiết kế riêng cho campaign, mỗi cái 1 thông điệp + 1 KV. Bán online lấy quỹ tổ chức photobooth & lệ phí site.',
+    region: 'Online', date: '01–20.06.2026', budget: '14,000,000 ₫',
+    target: '500 sets bán', link: '#',
+    gallery: [
+      { src: IMG.messbook, caption: 'Bộ 26 postcard · packaging' },
+      { src: VARIANTS.galleryDetail, caption: 'Chi tiết một postcard' },
+      { src: VARIANTS.fanbookPages, caption: 'Stack postcards in xong' },
+    ]
+  },
+  {
+    id: 'p19', img: IMG.qa,
+    type: 'Social', title: '30 Days Light Journey',
+    by: 'Whiterose VN', actor: 'FC', status: 'live',
+    desc: 'Challenge 30 ngày đếm ngược sinh nhật. Mỗi ngày một câu hỏi/thử thách, fan trả lời sẽ được tổng hợp lên website portfolio.',
+    region: 'Online toàn cầu', date: '25.05–23.06.2026', budget: '—',
+    target: '500+ fan tham gia', link: '#',
+    gallery: [
+      { src: IMG.qa, caption: 'Visual day 1 · 30 Days Challenge' },
+      { src: VARIANTS.socialScreenshot, caption: 'Bài tham gia của fan · Twitter' },
+      { src: VARIANTS.streamChart, caption: 'Mentions tracking · 30 ngày' },
+    ]
+  },
+  {
+    id: 'p20', img: IMG.cafe,
+    type: 'Offline Event', title: 'Birthday Picnic Day',
+    by: 'FC Cần Thơ', actor: 'FC', status: 'pending',
+    desc: 'Picnic ngoài trời tại Bến Ninh Kiều, đem theo bánh sinh nhật, decor, photobooth nhỏ và sổ lưu bút. Open cho mọi fan đến tham gia tự do.',
+    region: 'Cần Thơ, VN', date: '23.06.2026', budget: '3,500,000 ₫',
+    target: '~80 fan tham gia', link: '#',
+    gallery: [
+      { src: IMG.cafe, caption: 'Setup picnic · Bến Ninh Kiều' },
+      { src: VARIANTS.eventCrowd, caption: 'Buổi tối D-Day · fan tụ tập' },
+      { src: VARIANTS.cafeDecoration, caption: 'Bàn decor + bánh sinh nhật' },
+    ]
+  },
+];
+
+let PROJECTS = [];
+let supabaseClient = null;
+
+function isSupabaseConfigured() {
+  return Boolean(
+    SUPABASE_URL &&
+    SUPABASE_ANON_KEY &&
+    !SUPABASE_URL.includes('PASTE_YOUR') &&
+    !SUPABASE_ANON_KEY.includes('PASTE_YOUR')
+  );
+}
+
+const ACTOR_LABEL = { FC: 'FC', FS: 'Fansite', Individual: 'Fan lẻ' };
+const STATUS_LABEL = {
+  live: 'Đang chạy',
+  active: 'Đang triển khai',
+  confirmed: 'Đã xác nhận',
+  pending: 'Chờ duyệt',
+  done: 'Hoàn thành',
+};
+
+function getActorLabel(actor) {
+  return ACTOR_LABEL[actor] || actor || 'KhÃ¡c';
+}
+
+function getStatusLabel(status) {
+  return STATUS_LABEL[status] || status || 'Cáº­p nháº­t';
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[ch]));
+}
+
+function safeClassName(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9_-]/g, '-');
+}
+
+function getDriveFileId(value) {
+  const url = String(value || '').trim();
+  if (!/drive\.google\.com|googleusercontent\.com/i.test(url)) return '';
+  const patterns = [
+    /\/file\/d\/([^/?#]+)/,
+    /\/uc\?(?:.*&)?id=([^&#]+)/,
+    /\/thumbnail\?(?:.*&)?id=([^&#]+)/,
+    /[?&]id=([^&#]+)/,
+    /\/d\/([^/?#]+)/,
+  ];
+  for (const pattern of patterns) {
+    const match = url.match(pattern);
+    if (match?.[1]) return decodeURIComponent(match[1]);
+  }
+  return '';
+}
+
+function getDriveResourceKey(value) {
+  const url = String(value || '').trim();
+  return new URLSearchParams(url.split('?')[1] || '').get('resourcekey') || '';
+}
+
+function safeURL(value) {
+  const url = String(value || '').trim();
+  if (!url) return '#';
+  const driveFileId = getDriveFileId(url);
+  if (driveFileId) return driveImageURL(driveFileId, getDriveResourceKey(url));
+  if (/^(https?:|mailto:|tel:|data:image\/)/i.test(url) || url.startsWith('#') || url.startsWith('./') || url.startsWith('/')) {
+    return url;
+  }
+  return '#';
+}
+
+function parseDataValue(value) {
+  if (typeof value !== 'string') return value;
+  const text = value.trim();
+  if (!text || !/^[\[{]/.test(text)) return value;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return value;
+  }
+}
+
+function getDriveFolderInfo(value) {
+  value = parseDataValue(value);
+  if (!value) return null;
+  const raw = typeof value === 'string'
+    ? { url: value }
+    : {
+        url: value.driveFolder || value.drive_folder || value.folderUrl || value.folder_url || value.folder || value.url || value.link,
+        id: value.folderId || value.folder_id || value.id,
+        resourceKey: value.resourceKey || value.resource_key,
+      };
+  const url = String(raw.url || '').trim();
+  const idMatch = url.match(/\/folders\/([^/?#]+)/) || url.match(/[?&]id=([^&#]+)/);
+  const id = raw.id || idMatch?.[1];
+  if (!id) return null;
+  const resourceKey = raw.resourceKey || new URLSearchParams(url.split('?')[1] || '').get('resourcekey') || '';
+  return { id, resourceKey };
+}
+
+function driveImageURL(fileId, resourceKey = '') {
+  const resourceParam = resourceKey ? `&resourcekey=${encodeURIComponent(resourceKey)}` : '';
+  return `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}${resourceParam}&sz=w1600`;
+}
+
+function driveVideoURL(fileId) {
+  return `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview`;
+}
+
+async function fetchDriveGallery(folderInfo) {
+  if (!folderInfo || !GOOGLE_DRIVE_API_KEY) return [];
+  const params = new URLSearchParams({
+    key: GOOGLE_DRIVE_API_KEY,
+    q: `'${folderInfo.id}' in parents and trashed=false`,
+    fields: 'files(id,name,mimeType,thumbnailLink,webViewLink,resourceKey,videoMediaMetadata)',
+    pageSize: '1000',
+    orderBy: 'name',
+  });
+  const headers = {};
+  if (folderInfo.resourceKey) {
+    headers['X-Goog-Drive-Resource-Keys'] = `${folderInfo.id}/${folderInfo.resourceKey}`;
+  }
+  const response = await fetch(`https://www.googleapis.com/drive/v3/files?${params}`, { headers });
+  if (!response.ok) throw new Error(`Drive API error ${response.status}`);
+  const data = await response.json();
+  return (data.files || [])
+    .filter(file => file.mimeType?.startsWith('image/') || file.mimeType?.startsWith('video/'))
+    .map(file => {
+      const isVideo = file.mimeType.startsWith('video/');
+      return {
+        type: isVideo ? 'video' : 'image',
+        src: isVideo ? driveVideoURL(file.id) : driveImageURL(file.id),
+        thumb: file.thumbnailLink || (isVideo ? '' : driveImageURL(file.id)),
+        caption: file.name || (isVideo ? 'Video' : 'Image'),
+      };
+    });
+}
+
+function normalizeGallery(gallery) {
+  gallery = parseDataValue(gallery);
+  const folderInfo = getDriveFolderInfo(gallery);
+  if (folderInfo && !Array.isArray(gallery)) return [];
+  const items = Array.isArray(gallery)
+    ? gallery
+    : (gallery?.items || gallery?.images || gallery?.gallery || []);
+  return items.map((item, index) => {
+    if (typeof item === 'string') {
+      if (getDriveFolderInfo(item)) return null;
+      return { src: safeURL(item), caption: `HÃ¬nh áº£nh ${index + 1}` };
+    }
+    return {
+      src: safeURL(item.src || item.url || item.img || item.image),
+      caption: item.caption || item.label || item.title || `HÃ¬nh áº£nh ${index + 1}`,
+    };
+  }).filter(item => item?.src && item.src !== '#');
+}
+
+function normalizeProject(row) {
+  const gallery = normalizeGallery(row.gallery);
+  const driveFolder = getDriveFolderInfo(row.gallery);
+  const img = safeURL(row.img);
+  return {
+    id: row.id,
+    title: row.title || '',
+    type: row.type || 'Project',
+    by: row.by_name || row.by || '',
+    actor: row.actor || 'KhÃ¡c',
+    status: row.status || 'active',
+    desc: row.descr || row.desc || '',
+    region: row.region || 'Cáº­p nháº­t',
+    date: row.date || 'Cáº­p nháº­t',
+    budget: row.budget || 'â€”',
+    target: row.target || 'Cáº­p nháº­t',
+    link: safeURL(row.link),
+    img: img !== '#' ? img : (gallery.find(item => item.type !== 'video')?.src || IMG.exhibition),
+    gallery,
+    driveFolder,
+    created_at: row.created_at || '',
+  };
+}
+
+async function resolveProjectDriveGallery(project) {
+  if (!project.driveFolder) return project;
+  try {
+    const driveGallery = await fetchDriveGallery(project.driveFolder);
+    if (driveGallery.length) {
+      project.gallery = driveGallery;
+    }
+  } catch (error) {
+    console.error(`Unable to load Drive folder for project ${project.id}:`, error);
+  }
+  return project;
+}
+
+function getActorFilterValue(project) {
+  if (project.actor === 'Individual') {
+    return `individual:${project.by || project.id || 'unknown'}`;
+  }
+  return project.actor || 'Khác';
+}
+
+function getActorFilterLabel(project) {
+  if (project.actor === 'Individual') return project.by || getActorLabel(project.actor);
+  return getActorLabel(project.actor);
+}
+
+function buildActorFilters() {
+  const map = new Map();
+  PROJECTS.forEach(project => {
+    const value = getActorFilterValue(project);
+    if (!value) return;
+    if (!map.has(value)) {
+      map.set(value, { value, label: getActorFilterLabel(project), count: 0, actor: project.actor });
+    }
+    map.get(value).count += 1;
+  });
+  return [...map.values()].sort((a, b) => {
+    const order = { FC: 0, FS: 1, Individual: 2 };
+    const byGroup = (order[a.actor] ?? 9) - (order[b.actor] ?? 9);
+    return byGroup || a.label.localeCompare(b.label, 'vi');
+  });
+}
+
+function rebuildFilters() {
+  const types = new Set(PROJECTS.map(p => p.type));
+  const actors = new Set(PROJECTS.map(p => p.actor));
+  const actorFilterValues = new Set(PROJECTS.map(getActorFilterValue));
+  const statuses = new Set(PROJECTS.map(p => p.status));
+  if (filterType !== 'all' && !types.has(filterType)) filterType = 'all';
+  if (filterActor !== 'all' && !actors.has(filterActor) && !actorFilterValues.has(filterActor)) filterActor = 'all';
+  if (filterStatus !== 'all' && !statuses.has(filterStatus)) filterStatus = 'all';
+  ['typeFilters', 'actorFilters', 'statusFilters'].forEach(id => {
+    document.getElementById(id).innerHTML = '';
+  });
+  initFilters();
+  updateFilters('type');
+  updateFilters('actor');
+  updateFilters('status');
+}
+
+// ============ STATE ============
+let filterType = 'all';
+let filterActor = 'all';
+let filterStatus = 'all';
+let searchQuery = '';
+let currentView = 'ring'; // 'ring' or 'grid'
+
+function isFilteredView() {
+  return filterType !== 'all' ||
+    filterActor !== 'all' ||
+    filterStatus !== 'all' ||
+    Boolean(searchQuery.trim());
+}
+
+// ============ INIT FILTERS ============
+function initFilters() {
+  const typeContainer = document.getElementById('typeFilters');
+  const actorContainer = document.getElementById('actorFilters');
+  const statusContainer = document.getElementById('statusFilters');
+  const types = [...new Set(PROJECTS.map(p => p.type).filter(Boolean))];
+  const actorFilters = buildActorFilters();
+  const statuses = [...new Set(PROJECTS.map(p => p.status).filter(Boolean))];
+
+  // Type filters
+  const allBtn = createFilterBtn('all', 'Tất cả', PROJECTS.length, true);
+  allBtn.addEventListener('click', () => { filterType = 'all'; updateFilters('type'); render(); });
+  typeContainer.appendChild(allBtn);
+  types.forEach(t => {
+    const count = PROJECTS.filter(p => p.type === t).length;
+    const btn = createFilterBtn(t, t, count);
+    btn.addEventListener('click', () => { filterType = t; updateFilters('type'); render(); });
+    typeContainer.appendChild(btn);
+  });
+
+  // Actor filters
+  const allActor = createFilterBtn('all', 'Mọi đối tượng', PROJECTS.length, true);
+  allActor.addEventListener('click', () => { filterActor = 'all'; updateFilters('actor'); render(); });
+  actorContainer.appendChild(allActor);
+  actorFilters.forEach(item => {
+    const btn = createFilterBtn(item.value, item.label, item.count);
+    btn.addEventListener('click', () => { filterActor = item.value; updateFilters('actor'); render(); });
+    actorContainer.appendChild(btn);
+  });
+
+  // Status filters
+  const allStatus = createFilterBtn('all', 'Mọi trạng thái', PROJECTS.length, true);
+  allStatus.addEventListener('click', () => { filterStatus = 'all'; updateFilters('status'); render(); });
+  statusContainer.appendChild(allStatus);
+  statuses.forEach(s => {
+    const count = PROJECTS.filter(p => p.status === s).length;
+    const btn = createFilterBtn(s, getStatusLabel(s), count);
+    btn.addEventListener('click', () => { filterStatus = s; updateFilters('status'); render(); });
+    statusContainer.appendChild(btn);
+  });
+}
+
+function createFilterBtn(value, label, count, active = false) {
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn' + (active ? ' active' : '');
+  btn.dataset.value = value;
+  btn.innerHTML = `${escapeHTML(label)}<span class="count">${count}</span>`;
+  return btn;
+}
+
+function updateFilters(group) {
+  const containerId = group === 'type' ? 'typeFilters' :
+                      group === 'actor' ? 'actorFilters' : 'statusFilters';
+  const value = group === 'type' ? filterType :
+                group === 'actor' ? filterActor : filterStatus;
+  document.querySelectorAll(`#${containerId} .filter-btn`).forEach(b => {
+    b.classList.toggle('active', b.dataset.value === value);
+  });
+}
+
+// ============ RENDER ============
+function getFiltered() {
+  const q = searchQuery.trim().toLowerCase();
+  return PROJECTS.filter(p => {
+    if (filterType !== 'all' && p.type !== filterType) return false;
+    if (filterActor !== 'all' && p.actor !== filterActor && getActorFilterValue(p) !== filterActor) return false;
+    if (filterStatus !== 'all' && p.status !== filterStatus) return false;
+    if (q) {
+      const text = (p.title + ' ' + p.by + ' ' + p.desc + ' ' + p.type + ' ' + p.region).toLowerCase();
+      if (!text.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function createHeroSlide(isClone = false) {
+  const hero = document.createElement('section');
+  hero.className = `carousel-slide hero-slide${isClone ? ' is-clone' : ' is-active'}`;
+  hero.dataset.carouselKey = isClone ? 'clone-hero' : 'hero';
+  if (isClone) {
+    hero.dataset.clone = 'true';
+    hero.dataset.loopTarget = 'hero';
+  }
+  hero.innerHTML = `
+    <div class="carousel-hero">
+      <img class="intro-logo" src="assets/LOGO-NOTAGLINE.png" alt="BE[X]YOND Logo">
+      <p class="sub">[X] Project</p>
+      <p class="desc">Tập hợp tất cả project của FC, fansite, và fan lẻ trong umbrella campaign BE[X]YOND.<br>Từ một ánh sáng đơn độc — đến cả một bầu trời.</p>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num"${isClone ? '' : ' id="statTotal"'}>—</div>
+          <div class="hero-stat-label">Projects</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"${isClone ? '' : ' id="statCountries"'}>—</div>
+          <div class="hero-stat-label">Quốc gia</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"${isClone ? '' : ' id="statLedScreens"'}>—</div>
+          <div class="hero-stat-label">Màn LED</div>
+        </div>
+      </div>
+    </div>
+  `;
+  return hero;
+}
+
+function createProjectCard(p, extraClass = '', options = {}) {
+  const card = document.createElement('div');
+  card.className = `carousel-slide card ${extraClass}`.trim();
+  card.__project = p;
+  card.dataset.filterMatch = options.filterMatch === false ? 'false' : 'true';
+  const key = `project-${p.id}`;
+  card.dataset.carouselKey = options.key || key;
+  if (options.clone) {
+    card.dataset.clone = 'true';
+    card.dataset.loopTarget = key;
+  }
+  card.innerHTML = `
+    <div class="card-img">
+      <img src="${escapeHTML(p.img)}" alt="${escapeHTML(p.title)}" loading="lazy">
+      <div class="card-type">${escapeHTML(p.type)}</div>
+      <div class="card-status ${safeClassName(p.status)}">${escapeHTML(getStatusLabel(p.status))}</div>
+    </div>
+    <div class="card-body">
+      <div class="card-title">${escapeHTML(p.title)}</div>
+      <div class="card-by">by ${escapeHTML(p.by)}</div>
+      <div class="card-desc">${escapeHTML(p.desc)}</div>
+      <div class="card-foot">
+        <span class="region">${escapeHTML(p.region)}</span>
+        <span>${escapeHTML(p.date)}</span>
+      </div>
+    </div>
+  `;
+
+  let downX = 0;
+  let downY = 0;
+  card.addEventListener('pointerdown', e => { downX = e.clientX; });
+  card.addEventListener('pointerdown', e => { downY = e.clientY; });
+  card.addEventListener('click', e => {
+    if (card.dataset.filterMatch === 'false') return;
+    if (Math.abs(e.clientX - downX) > 8 || Math.abs(e.clientY - downY) > 8) return;
+    const heroShell = card.closest('#hero');
+    if (heroShell) {
+      return;
+    }
+    openProjectFromRing(p, card);
+  });
+
+  return card;
+}
+
+function centerCarouselSlide(slide, behavior = 'auto') {
+  const container = document.getElementById('gridContainer');
+  if (!container || !slide) return;
+  container.scrollTo({
+    left: slide.offsetLeft - (container.clientWidth - slide.offsetWidth) / 2,
+    behavior,
+  });
+}
+
+function moveCarouselByKeyboard(direction) {
+  const container = document.getElementById('gridContainer');
+  if (!container || container.style.display === 'none') return;
+  const slides = [...container.querySelectorAll('.carousel-slide')];
+  if (!slides.length) return;
+
+  const active = container.querySelector('.carousel-slide.is-active') || slides[0];
+  const currentIndex = Math.max(0, slides.indexOf(active));
+  const nextIndex = Math.max(0, Math.min(slides.length - 1, currentIndex + direction));
+  centerCarouselSlide(slides[nextIndex], 'smooth');
+}
+
+function render() {
+  console.log(`\n📋 RENDER() called`);
+  console.log(`   View: ${currentView}`);
+  console.log(`   PROJECTS: ${PROJECTS ? PROJECTS.length : 0}`);
+
+  // Ensure PROJECTS is loaded
+  if (!PROJECTS || PROJECTS.length === 0) {
+    console.warn('❌ PROJECTS not loaded - aborting render');
+    return;
+  }
+
+  if (currentView === 'grid') {
+    console.log('   → Calling renderGridView()');
+    renderGridView();
+  } else {
+    console.log('   → Calling renderRingView()');
+    renderRingView();
+  }
+}
+
+function createGridCard(p) {
+  if (!p) {
+    console.error('createGridCard: Invalid project', p);
+    return null;
+  }
+
+  const slide = document.createElement('div');
+  slide.className = 'carousel-slide grid-card';
+  slide.__project = p;
+  slide.dataset.filterMatch = 'true';
+  slide.dataset.carouselKey = `project-${p.id}`;
+
+  const statusLabel = getStatusLabel(p.status);
+  const statusClass = safeClassName(p.status);
+
+  try {
+    slide.innerHTML = `
+      <div class="card">
+        <div class="card-img">
+          <img src="${escapeHTML(p.img)}" alt="${escapeHTML(p.title)}" loading="lazy" onerror="this.src='${IMG.exhibition}';">
+          <div class="card-type">${escapeHTML(p.type)}</div>
+          <div class="card-status ${statusClass}">${escapeHTML(statusLabel)}</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">${escapeHTML(p.title)}</div>
+          <div class="card-by">by ${escapeHTML(p.by)}</div>
+          <div class="card-desc">${escapeHTML(p.desc)}</div>
+          <div class="card-foot">
+            <span class="region">${escapeHTML(p.region)}</span>
+            <span>${escapeHTML(p.date)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  } catch (err) {
+    console.error('createGridCard: Error creating HTML', err, p);
+    return null;
+  }
+
+  let downX = 0;
+  let downY = 0;
+  slide.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+  slide.addEventListener('click', e => {
+    if (Math.abs(e.clientX - downX) > 8 || Math.abs(e.clientY - downY) > 8) return;
+    openProjectFromRing(p, slide);
+  });
+
+  return slide;
+}
+
+function renderGridView() {
+  console.log('\n   🔧 RENDER GRID VIEW');
+
+  try {
+    // Get elements
+    const container = document.getElementById('projectsGridContainer');
+    const gridShell = document.getElementById('gridViewShell');
+    const empty = document.getElementById('emptyState');
+    const main = document.getElementById('grid');
+
+    console.log('      Elements found:', {
+      container: !!container,
+      gridShell: !!gridShell,
+      empty: !!empty,
+      main: !!main
+    });
+
+    // Get filtered data
+    const filtered = getFiltered();
+    console.log(`      Filtered projects: ${filtered.length} (from ${PROJECTS.length} total)`);
+    console.log(`      Filters: type=${filterType}, actor=${filterActor}, status=${filterStatus}, search="${searchQuery}"`);
+
+    // Ensure visibility
+    if (main) main.style.display = 'block';
+    if (gridShell) {
+      gridShell.style.display = 'block';
+      gridShell.style.visibility = 'visible';
+      gridShell.style.opacity = '1';
+    }
+
+    // Clear container
+    if (container) {
+      container.innerHTML = '';
+      console.log('      Container cleared');
+    }
+
+    // Handle empty state
+    if (!filtered || filtered.length === 0) {
+      console.log('❌ No filtered projects - showing empty state');
+      if (empty) empty.style.display = 'block';
+      return;
+    }
+
+    // Hide empty state
+    if (empty) empty.style.display = 'none';
+
+    // Create and add cards
+    console.log(`      Creating ${filtered.length} cards...`);
+    let addedCount = 0;
+
+    filtered.forEach((p, idx) => {
+      const card = createGridCard(p);
+      if (card) {
+        container.appendChild(card);
+        addedCount++;
+      } else {
+        console.warn(`      Card ${idx} returned null: ${p.title}`);
+      }
+    });
+
+    console.log(`✅ GRID RENDER COMPLETE: Added ${addedCount} cards`);
+    console.log(`      Container now has ${container.children.length} children`);
+
+    // Update result count
+    const resultCount = document.getElementById('resultCount');
+    if (resultCount) {
+      resultCount.textContent = `${filtered.length} / ${PROJECTS.length} projects`;
+    }
+
+    // Initialize stats
+    requestAnimationFrame(() => {
+      initStats();
+    });
+
+  } catch (err) {
+    console.error('❌ GRID RENDER ERROR:', err);
+    console.error(err.stack);
+  }
+}
+
+function renderRingView() {
+  console.log('\n   🎡 RENDER RING VIEW');
+
+  const filtered = getFiltered();
+  const container = document.getElementById('gridContainer');
+  const shell = container?.closest('.carousel-shell');
+  const empty = document.getElementById('emptyState');
+  const filteredView = isFilteredView();
+
+  console.log(`      Filtered projects: ${filtered.length}, Filtered view: ${filteredView}`);
+
+  // Ensure ring is visible (grid container)
+  if (container) container.style.display = 'flex';
+
+  container.innerHTML = '';
+  shell?.classList.remove('is-filtered');
+
+  if (filteredView) {
+    shell?.classList.add('is-filtered');
+    heroRingAutoSpin = false;
+    heroRingVelocity = 0;
+    heroRingRotation = 0;
+  } else if (!isProjectOverlayOpen()) {
+    heroRingAutoSpin = true;
+  }
+
+  if (filtered.length === 0) {
+    empty.style.display = 'block';
+    if (shell) shell.style.display = 'none';
+    if (container) container.style.display = 'none';
+  } else {
+    empty.style.display = 'none';
+    if (shell) shell.style.display = 'flex';
+    if (container) container.style.display = 'flex';
+
+    // For ring view: static hero overlay already exists in HTML
+    // Only add project cards to the carousel container
+
+    filtered.forEach(p => {
+      container.appendChild(createProjectCard(p));
+    });
+  }
+
+  document.getElementById('resultCount').textContent = `${filtered.length} / ${PROJECTS.length} projects`;
+  requestAnimationFrame(() => {
+    // CRITICAL: Setup 3D ring layout
+    layoutHeroRing();
+    applyHeroRingTransform();
+    updateCarouselActive();
+    initStats();
+  });
+
+  console.log(`✅ RING RENDER COMPLETE`);
+}
+
+let carouselLoopTimer = null;
+let carouselIsJumping = false;
+
+function updateCarouselActive() {
+  const container = document.getElementById('gridContainer');
+  if (!container || container.style.display === 'none') return;
+  const slides = [...container.querySelectorAll('.carousel-slide')];
+  const center = container.scrollLeft + container.clientWidth / 2;
+  let active = slides[0];
+  let smallest = Infinity;
+
+  slides.forEach(slide => {
+    const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+    const distance = Math.abs(center - slideCenter);
+    const direction = slideCenter < center ? -1 : 1;
+    const strength = Math.min(1, distance / Math.max(1, container.clientWidth));
+    slide.style.setProperty('--tilt', `${direction * Math.min(16, strength * 28)}deg`);
+    if (distance < smallest) {
+      smallest = distance;
+      active = slide;
+    }
+  });
+
+  slides.forEach(slide => slide.classList.toggle('is-active', slide === active));
+  scheduleCarouselLoop(active);
+}
+
+function scheduleCarouselLoop(active) {
+  clearTimeout(carouselLoopTimer);
+  if (!active || !active.dataset.clone || carouselIsJumping) return;
+  carouselLoopTimer = setTimeout(() => {
+    const container = document.getElementById('gridContainer');
+    const targetKey = active.dataset.loopTarget;
+    const escapedKey = window.CSS?.escape ? CSS.escape(targetKey) : String(targetKey).replace(/["\\]/g, '\\$&');
+    const target = container.querySelector(`.carousel-slide[data-carousel-key="${escapedKey}"]:not([data-clone="true"])`);
+    if (!target) return;
+    carouselIsJumping = true;
+    container.classList.add('is-jumping');
+    centerCarouselSlide(target);
+    requestAnimationFrame(() => {
+      updateCarouselActive();
+      container.classList.remove('is-jumping');
+      carouselIsJumping = false;
+    });
+  }, 140);
+}
+
+function initCarouselDrag() {
+  const container = document.getElementById('gridContainer');
+  let isDown = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+
+  container.addEventListener('pointerdown', e => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isDown = true;
+    startX = e.clientX;
+    startScrollLeft = container.scrollLeft;
+    container.classList.add('is-dragging');
+    container.setPointerCapture?.(e.pointerId);
+  });
+
+  container.addEventListener('pointermove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    container.scrollLeft = startScrollLeft - (e.clientX - startX);
+  });
+
+  function endDrag(e) {
+    if (!isDown) return;
+    isDown = false;
+    container.classList.remove('is-dragging');
+    container.releasePointerCapture?.(e.pointerId);
+    requestAnimationFrame(() => {
+      const active = container.querySelector('.carousel-slide.is-active');
+      centerCarouselSlide(active, 'smooth');
+    });
+  }
+
+  container.addEventListener('pointerup', endDrag);
+  container.addEventListener('pointercancel', endDrag);
+  container.addEventListener('pointerleave', endDrag);
+}
+
+document.getElementById('gridContainer').addEventListener('scroll', () => {
+  requestAnimationFrame(updateCarouselActive);
+}, { passive: true });
+// Replaced by the 3D ring drag handler below.
+
+// ============ 3D HERO RING ============
+let heroRingRotation = 0;
+let heroRingVelocity = 0;
+let heroRingAutoSpin = true;
+let heroRingFrame = null;
+let heroRingIdleTimer = null;
+let heroRingAngleStep = 0;
+let heroRingRadius = 620;
+let heroRingCenterFrame = null;
+
+function isStaticCarouselMode() {
+  return false;
+}
+
+function isProjectOverlayOpen() {
+  return document.getElementById('modal')?.classList.contains('show') ||
+    document.getElementById('lightbox')?.classList.contains('show');
+}
+
+function pauseHeroRing(ms = 3000, stopMomentum = true) {
+  heroRingAutoSpin = false;
+  if (stopMomentum) heroRingVelocity = 0;
+  clearTimeout(heroRingIdleTimer);
+  heroRingIdleTimer = setTimeout(() => {
+    if (!isProjectOverlayOpen() && !isFilteredView()) heroRingAutoSpin = true;
+  }, ms);
+}
+
+function resumeHeroRingNow() {
+  clearTimeout(heroRingIdleTimer);
+  heroRingVelocity = 0;
+  heroRingAutoSpin = !isFilteredView();
+}
+
+function layoutHeroRing() {
+  const container = document.getElementById('gridContainer');
+  if (!container || container.style.display === 'none') return;
+  const filteredRing = isFilteredView();
+  const allSlides = [...container.querySelectorAll('.carousel-slide')];
+  const visibleSlides = allSlides
+    .filter(slide => slide.dataset.filterMatch !== 'false');
+  const count = allSlides.length;
+  if (!count || !visibleSlides.length) return;
+
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  const cardWidth = isMobile ? 168 : 240;
+  const cardHeight = isMobile ? 230 : 330;
+  heroRingAngleStep = count > 1 ? 360 / count : 360;
+  heroRingRadius = count > 1
+    ? Math.round((cardWidth / 2) / Math.tan(Math.PI / count) + (isMobile ? 120 : 230))
+    : 0;
+
+  container.style.setProperty('--ring-card-w', `${cardWidth}px`);
+  container.style.setProperty('--ring-card-h', `${cardHeight}px`);
+  container.style.setProperty('--ring-radius', `${heroRingRadius}px`);
+  container.style.setProperty('--ring-depth', `${heroRingRadius * -1}px`);
+
+  if (filteredRing) {
+    const visibleCount = visibleSlides.length;
+    visibleSlides.forEach((slide, index) => {
+      const angle = (index - (visibleCount - 1) / 2) * heroRingAngleStep;
+      slide.dataset.ringIndex = String(index);
+      slide.dataset.ringAngle = String(angle);
+      slide.style.width = `${cardWidth}px`;
+      slide.style.height = `${cardHeight}px`;
+      slide.style.transform = `rotateY(${angle}deg) translateZ(${heroRingRadius}px)`;
+    });
+    allSlides
+      .filter(slide => slide.dataset.filterMatch === 'false')
+      .forEach(slide => {
+        slide.dataset.ringIndex = '';
+        slide.dataset.ringAngle = '';
+        slide.style.width = `${cardWidth}px`;
+        slide.style.height = `${cardHeight}px`;
+        slide.style.transform = `translateZ(${heroRingRadius}px)`;
+      });
+    return;
+  }
+
+  allSlides.forEach((slide, index) => {
+    const angle = index * heroRingAngleStep;
+    slide.dataset.ringIndex = String(index);
+    slide.dataset.ringAngle = String(angle);
+    slide.style.width = `${cardWidth}px`;
+    slide.style.height = `${cardHeight}px`;
+    slide.style.transform = `rotateY(${angle}deg) translateZ(${heroRingRadius}px)`;
+  });
+}
+
+function applyHeroRingTransform() {
+  const container = document.getElementById('gridContainer');
+  if (!container) return;
+  container.style.setProperty('--ring-rotation', `${heroRingRotation}deg`);
+}
+
+function updateCarouselActive() {
+  const container = document.getElementById('gridContainer');
+  if (!container || container.style.display === 'none') return;
+  const slides = [...container.querySelectorAll('.carousel-slide')]
+    .filter(slide => slide.dataset.filterMatch !== 'false');
+  if (!slides.length) return;
+  if (isStaticCarouselMode()) {
+    const center = container.scrollLeft + container.clientWidth / 2;
+    let active = slides[0];
+    let smallest = Infinity;
+    slides.forEach(slide => {
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const distance = Math.abs(center - slideCenter);
+      if (distance < smallest) {
+        smallest = distance;
+        active = slide;
+      }
+    });
+    slides.forEach(slide => slide.classList.toggle('is-active', slide === active));
+    return;
+  }
+  if (!heroRingAngleStep && !isFilteredView()) return;
+  let active = slides[0];
+  let bestDistance = Infinity;
+  slides.forEach(slide => {
+    const angle = getRingCardAngle(slide);
+    const distance = Math.abs(normalizeRingAngle(angle + heroRingRotation));
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      active = slide;
+    }
+  });
+  slides.forEach(slide => slide.classList.toggle('is-active', slide === active));
+}
+
+function spinCarousel(delta) {
+  heroRingVelocity += delta;
+  pauseHeroRing(3000, false);
+}
+
+function shortestAngleDelta(from, to) {
+  return ((to - from + 540) % 360) - 180;
+}
+
+function normalizeRingAngle(value) {
+  return ((value % 360) + 540) % 360 - 180;
+}
+
+function getRingCardDepth(card) {
+  if (!heroRingAngleStep && !isFilteredView()) return -1;
+  const angle = normalizeRingAngle(getRingCardAngle(card) + heroRingRotation);
+  return Math.cos(angle * Math.PI / 180);
+}
+
+function getRingCardAngle(card) {
+  const angle = Number(card?.dataset?.ringAngle);
+  if (Number.isFinite(angle)) return angle;
+  const index = Number(card?.dataset?.ringIndex);
+  return Number.isFinite(index) ? index * heroRingAngleStep : 0;
+}
+
+function getRingCardAtPoint(x, y) {
+  const container = document.getElementById('gridContainer');
+  if (!container) return null;
+  const cards = [...container.querySelectorAll('.carousel-slide.card')]
+    .filter(card => card.dataset.filterMatch !== 'false');
+  let best = null;
+  let bestScore = -Infinity;
+
+  cards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = x - cx;
+    const dy = y - cy;
+    const distance = Math.hypot(dx, dy);
+    const contains = x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+    const maxDistance = Math.max(rect.width, rect.height) * 0.62;
+    if (!contains && distance > maxDistance) return;
+
+    const depth = getRingCardDepth(card);
+    if (depth < -0.2) return;
+    const distancePenalty = distance / Math.max(1, Math.max(rect.width, rect.height));
+    const score = (contains ? 4 : 0) + depth * 3 - distancePenalty;
+    if (score > bestScore) {
+      bestScore = score;
+      best = card;
+    }
+  });
+
+  return best;
+}
+
+function centerStaticCarouselSlide(slide, behavior = 'smooth') {
+  const container = document.getElementById('gridContainer');
+  if (!container || !slide) return;
+  container.scrollTo({
+    left: slide.offsetLeft - (container.clientWidth - slide.offsetWidth) / 2,
+    behavior,
+  });
+}
+
+function moveStaticCarousel(direction) {
+  const container = document.getElementById('gridContainer');
+  if (!container) return;
+  const slides = [...container.querySelectorAll('.carousel-slide')]
+    .filter(slide => slide.dataset.filterMatch !== 'false');
+  if (!slides.length) return;
+  const active = container.querySelector('.carousel-slide.is-active') || slides[0];
+  const index = Math.max(0, slides.indexOf(active));
+  const nextIndex = Math.max(0, Math.min(slides.length - 1, index + direction));
+  centerStaticCarouselSlide(slides[nextIndex]);
+}
+
+function centerRingCard(card, done) {
+  if (!card || (!heroRingAngleStep && !isFilteredView())) {
+    done?.();
+    return;
+  }
+  const angle = getRingCardAngle(card);
+  if (!Number.isFinite(angle)) {
+    done?.();
+    return;
+  }
+
+  cancelAnimationFrame(heroRingCenterFrame);
+  pauseHeroRing();
+  heroRingVelocity = 0;
+
+  const start = heroRingRotation;
+  const targetBase = -angle;
+  const target = start + shortestAngleDelta(start, targetBase);
+  const duration = 520;
+  const startedAt = performance.now();
+
+  function tick(now) {
+    const progress = Math.min(1, (now - startedAt) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    heroRingRotation = start + (target - start) * eased;
+    applyHeroRingTransform();
+    updateCarouselActive();
+    if (progress < 1) {
+      heroRingCenterFrame = requestAnimationFrame(tick);
+      return;
+    }
+    heroRingRotation = target;
+    applyHeroRingTransform();
+    updateCarouselActive();
+    done?.();
+  }
+
+  heroRingCenterFrame = requestAnimationFrame(tick);
+}
+
+function openProjectFromRing(project, card) {
+  centerRingCard(card, () => {
+    openModal(project);
+  });
+}
+
+function moveCarouselByKeyboard(direction) {
+  spinCarousel(direction * -18);
+}
+
+document.addEventListener('pointerdown', e => {
+  if (isProjectOverlayOpen()) return;
+  if (getRingCardAtPoint(e.clientX, e.clientY)) return;
+  pauseHeroRing();
+}, { capture: true, passive: true });
+
+function startHeroRingLoop() {
+  if (heroRingFrame) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop() {
+    if (!reduceMotion && !isStaticCarouselMode()) {
+      const slideCount = document.querySelectorAll('#gridContainer .carousel-slide').length;
+      if (slideCount <= 1) {
+        heroRingVelocity = 0;
+        heroRingRotation = 0;
+      } else if (heroRingAutoSpin && Math.abs(heroRingVelocity) < 0.01) {
+        heroRingRotation -= 0.12;
+      } else {
+        heroRingRotation += heroRingVelocity;
+        heroRingVelocity *= 0.94;
+        if (Math.abs(heroRingVelocity) < 0.01) heroRingVelocity = 0;
+      }
+      applyHeroRingTransform();
+      updateCarouselActive();
+    }
+    heroRingFrame = requestAnimationFrame(loop);
+  }
+  heroRingFrame = requestAnimationFrame(loop);
+}
+
+function initHeroRingDrag() {
+  const shell = document.getElementById('hero');
+  if (!shell || shell.dataset.ringReady === 'true') return;
+  shell.dataset.ringReady = 'true';
+
+  let isDown = false;
+  let lastX = 0;
+  let startX = 0;
+  let startY = 0;
+  let dragDistance = 0;
+  let startScrollLeft = 0;
+  function endDrag(e) {
+    if (!isDown) return;
+    isDown = false;
+    shell.classList.remove('is-dragging');
+    shell.releasePointerCapture?.(e.pointerId);
+    if (isStaticCarouselMode()) {
+      const active = document.querySelector('#gridContainer .carousel-slide.is-active');
+      centerStaticCarouselSlide(active);
+    } else {
+      pauseHeroRing();
+    }
+    if (isStaticCarouselMode()) return;
+    if (dragDistance <= 8 && !e.target.closest?.('.carousel-nav')) {
+      const card = isStaticCarouselMode()
+        ? e.target.closest?.('.carousel-slide.card')
+        : getRingCardAtPoint(e.clientX, e.clientY);
+      if (card?.__project) {
+        openProjectFromRing(card.__project, card);
+      }
+    }
+  }
+
+  shell.addEventListener('pointerdown', e => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isDown = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    lastX = e.clientX;
+    dragDistance = 0;
+    startScrollLeft = document.getElementById('gridContainer')?.scrollLeft || 0;
+    if (!isStaticCarouselMode()) pauseHeroRing();
+    shell.classList.add('is-dragging');
+    shell.setPointerCapture?.(e.pointerId);
+  });
+  shell.addEventListener('pointermove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    dragDistance = Math.max(dragDistance, Math.hypot(e.clientX - startX, e.clientY - startY));
+    if (isStaticCarouselMode()) {
+      const container = document.getElementById('gridContainer');
+      if (container) container.scrollLeft = startScrollLeft - (e.clientX - startX);
+      updateCarouselActive();
+      return;
+    }
+    heroRingRotation += dx * 0.4;
+    heroRingVelocity = dx * 0.4;
+    applyHeroRingTransform();
+    updateCarouselActive();
+  });
+  shell.addEventListener('pointerup', endDrag);
+  shell.addEventListener('pointercancel', endDrag);
+  shell.addEventListener('pointerleave', endDrag);
+  document.getElementById('carouselPrev')?.addEventListener('click', () => {
+    if (isStaticCarouselMode()) moveStaticCarousel(-1);
+    else spinCarousel(-heroRingAngleStep * 0.45);
+  });
+  document.getElementById('carouselNext')?.addEventListener('click', () => {
+    if (isStaticCarouselMode()) moveStaticCarousel(1);
+    else spinCarousel(heroRingAngleStep * 0.45);
+  });
+  window.addEventListener('resize', () => {
+    layoutHeroRing();
+    applyHeroRingTransform();
+    updateCarouselActive();
+  });
+  startHeroRingLoop();
+}
+
+initHeroRingDrag();
+
+// ============ MODAL ============
+let currentGallery = [];
+let currentGalleryIdx = 0;
+
+function renderGalleryPreview(g) {
+  if (g.type === 'video') {
+    return `<iframe src="${escapeHTML(g.src)}" title="${escapeHTML(g.caption)}" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+  }
+  return `<img src="${escapeHTML(g.thumb && g.thumb !== '#' ? g.thumb : g.src)}" alt="${escapeHTML(g.caption)}" loading="lazy">`;
+}
+
+function openModal(p) {
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+  currentGallery = p.gallery || [];
+
+  const galleryHTML = p.gallery && p.gallery.length > 0 ? `
+      <div class="modal-section">
+        <h4>Hình ảnh tư liệu (${p.gallery.length})</h4>
+        <div class="modal-gallery">
+          ${p.gallery.map((g, i) => `
+            <div class="gallery-item" data-idx="${i}">
+              ${renderGalleryPreview(g)}
+              <div class="gi-label">${escapeHTML(g.caption)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+  ` : '';
+
+  content.innerHTML = `
+    <div class="modal-img">
+      <img src="${escapeHTML(p.img)}" alt="${escapeHTML(p.title)}">
+      <div class="modal-img-overlay">
+        <div class="modal-img-tag">${escapeHTML(p.type)} · ${escapeHTML(getActorLabel(p.actor))}</div>
+        <div class="modal-img-title">${escapeHTML(p.title)}</div>
+        <div class="modal-img-by">by ${escapeHTML(p.by)}</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-meta">
+        <div class="modal-meta-item">
+          <div class="k">Thời gian</div>
+          <div class="v">${escapeHTML(p.date)}</div>
+        </div>
+        <div class="modal-meta-item">
+          <div class="k">Khu vực</div>
+          <div class="v">${escapeHTML(p.region)}</div>
+        </div>
+        <div class="modal-meta-item">
+          <div class="k">Trạng thái</div>
+          <div class="v">${escapeHTML(getStatusLabel(p.status))}</div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4>Về project</h4>
+        <p>${escapeHTML(p.desc)}</p>
+      </div>
+
+      <div class="modal-section">
+        <h4>Mục tiêu</h4>
+        <p>${escapeHTML(p.target)}</p>
+      </div>
+
+      ${galleryHTML}
+
+      <div class="modal-links">
+        <a href="${escapeHTML(p.link)}" class="modal-link" target="_blank" rel="noopener">Xem bài đăng chính</a>
+        <a href="#" class="modal-link secondary">Về trang chủ</a>
+      </div>
+    </div>
+  `;
+
+  // Wire gallery click → lightbox
+  content.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const idx = parseInt(item.dataset.idx);
+      if (currentGallery[idx]?.type === 'video') return;
+      openLightbox(idx);
+    });
+  });
+
+  // Wire "Về trang chủ" link to close modal
+  content.querySelector('.modal-link.secondary')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeModal();
+  });
+
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  // Scroll modal back to top
+  modal.querySelector('.modal').scrollTop = 0;
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+  document.body.style.overflow = '';
+  resumeHeroRingNow();
+}
+
+// ============ LIGHTBOX ============
+function openLightbox(idx) {
+  if (currentGallery.length === 0) return;
+  currentGalleryIdx = idx;
+  showLightboxImg();
+  document.getElementById('lightbox').classList.add('show');
+}
+
+function showLightboxImg() {
+  const g = currentGallery[currentGalleryIdx];
+  if (!g) return;
+  document.getElementById('lightboxImg').src = g.src;
+  document.getElementById('lightboxImg').alt = g.caption;
+  document.getElementById('lightboxCaption').textContent =
+    `${g.caption}  ·  ${currentGalleryIdx + 1} / ${currentGallery.length}`;
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+  resumeHeroRingNow();
+}
+
+function lightboxNext() {
+  do {
+    currentGalleryIdx = (currentGalleryIdx + 1) % currentGallery.length;
+  } while (currentGallery[currentGalleryIdx]?.type === 'video' && currentGallery.some(item => item.type !== 'video'));
+  showLightboxImg();
+}
+function lightboxPrev() {
+  do {
+    currentGalleryIdx = (currentGalleryIdx - 1 + currentGallery.length) % currentGallery.length;
+  } while (currentGallery[currentGalleryIdx]?.type === 'video' && currentGallery.some(item => item.type !== 'video'));
+  showLightboxImg();
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target.id === 'modal') closeModal();
+});
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxNext').addEventListener('click', lightboxNext);
+document.getElementById('lightboxPrev').addEventListener('click', lightboxPrev);
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target.id === 'lightbox' || e.target.id === 'lightboxImg') {
+    // Click background or image itself → close
+    if (e.target.id === 'lightbox') closeLightbox();
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('lightbox').classList.contains('show')) {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') lightboxNext();
+    if (e.key === 'ArrowLeft') lightboxPrev();
+    return;
+  }
+  if (document.getElementById('modal').classList.contains('show')) {
+    if (e.key === 'Escape') closeModal();
+    return;
+  }
+  const tag = document.activeElement?.tagName?.toLowerCase();
+  const isTyping = tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable;
+  if (!isTyping && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    e.preventDefault();
+    moveCarouselByKeyboard(e.key === 'ArrowRight' ? 1 : -1);
+    return;
+  }
+  if (e.key === 'Escape') closeModal();
+});
+
+// ============ SUPABASE DATA ============
+async function setProjects(rows) {
+  console.log('📥 Loading', rows.length, 'projects');
+
+  PROJECTS = await Promise.all(rows.map(row => resolveProjectDriveGallery(normalizeProject(row))));
+
+  console.log('✅ Projects loaded:', PROJECTS.length);
+  console.log('Sample projects:', PROJECTS.slice(0, 2).map(p => ({ id: p.id, title: p.title })));
+
+  rebuildFilters();
+  render();
+  initStats();
+}
+
+async function loadProjectsFromSupabase() {
+  const { data, error } = await supabaseClient
+    .from(PROJECTS_TABLE)
+    .select('id,title,type,by_name,actor,status,descr,region,date,budget,target,link,img,gallery,created_at')
+    .order('created_at', { ascending: false });
+
+  if (error) throw error;
+  await setProjects(data || []);
+}
+
+async function mergeRealtimeProject(row) {
+  const project = await resolveProjectDriveGallery(normalizeProject(row));
+  const index = PROJECTS.findIndex(p => p.id === project.id);
+  if (index >= 0) PROJECTS[index] = project;
+  else PROJECTS.unshift(project);
+  rebuildFilters();
+  render();
+  initStats();
+}
+
+function removeRealtimeProject(row) {
+  PROJECTS = PROJECTS.filter(p => p.id !== row.id);
+  rebuildFilters();
+  render();
+  initStats();
+}
+
+function subscribeProjectsRealtime() {
+  supabaseClient
+    .channel('projects-realtime')
+    .on('postgres_changes', { event: '*', schema: 'public', table: PROJECTS_TABLE }, payload => {
+      if (payload.eventType === 'DELETE') removeRealtimeProject(payload.old);
+      else mergeRealtimeProject(payload.new);
+    })
+    .subscribe();
+}
+
+async function initProjectsData() {
+  if (!isSupabaseConfigured() || !window.supabase) {
+    await setProjects(FALLBACK_PROJECTS);
+    return;
+  }
+
+  await setProjects(FALLBACK_PROJECTS);
+
+  try {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    await loadProjectsFromSupabase();
+    subscribeProjectsRealtime();
+  } catch (error) {
+    console.error('Unable to load Supabase projects:', error);
+  }
+}
+
+// ============ HERO STATS ============
+function computeStats() {
+  const total = PROJECTS.length;
+  const countries = new Set(PROJECTS.map(p => {
+    const r = p.region || '';
+    if (r.includes('VN') || r.includes('Việt Nam') || /Hà Nội|Sài Gòn|TP\.HCM|Đà Nẵng|Quảng Nam|Cần Thơ|Hải Phòng/.test(r)) return 'VN';
+    if (r.includes('KR') || r.includes('Seoul')) return 'KR';
+    if (r === 'Quốc tế' || r === 'Toàn cầu' || r === 'VN + Quốc tế' || r === 'Online toàn cầu') return 'GLOBAL';
+    if (r === 'Online') return 'GLOBAL';
+    return r;
+  })).size;
+  const ledScreens = PROJECTS.reduce((sum, project) => {
+    if (String(project.type || '').trim().toLowerCase() !== 'led') return sum;
+    const match = String(project.target || '').match(/\d[\d.,]*/);
+    if (!match) return sum;
+    const count = parseInt(match[0].replace(/[^\d]/g, ''), 10) || 0;
+    return sum + count;
+  }, 0);
+  return { total, countries, ledScreens };
+}
+
+function animateNumber(el, target, duration = 1200, formatter = (v) => v) {
+  const start = 0;
+  const startTime = performance.now();
+  function tick(now) {
+    const elapsed = now - startTime;
+    const progress = Math.max(0, Math.min(1, elapsed / duration));
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.floor(start + (target - start) * eased);
+    el.textContent = formatter(value);
+    if (progress < 1) requestAnimationFrame(tick);
+    else el.textContent = formatter(target);
+  }
+  requestAnimationFrame(tick);
+}
+
+function initStats() {
+  const s = computeStats();
+  const totalEl = document.getElementById('statTotal');
+  const countriesEl = document.getElementById('statCountries');
+  const ledScreensEl = document.getElementById('statLedScreens');
+  if (totalEl) animateNumber(totalEl, s.total);
+  if (countriesEl) animateNumber(countriesEl, s.countries);
+  if (ledScreensEl) animateNumber(ledScreensEl, s.ledScreens);
+}
+
+// ============ SEARCH ============
+let searchTimer;
+document.getElementById('searchInput').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchQuery = e.target.value;
+    render();
+  }, 200);
+});
+
+document.getElementById('filterToggle').addEventListener('click', () => {
+  const panel = document.getElementById('filterPanel');
+  const toggle = document.getElementById('filterToggle');
+  const isOpen = panel.classList.toggle('show');
+  toggle.classList.toggle('active', isOpen);
+  toggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+// ============ VIEW TOGGLE ============
+function switchView(view) {
+  console.log(`\n🔄 SWITCH VIEW: ${currentView} → ${view}`);
+  console.log(`   PROJECTS available: ${PROJECTS.length}`);
+
+  currentView = view;
+
+  const gridViewShell = document.getElementById('gridViewShell');
+  const heroShell = document.getElementById('hero');
+  const gridContainer = document.getElementById('gridContainer');
+  const ringBtn = document.getElementById('ringViewBtn');
+  const gridBtn = document.getElementById('gridViewBtn');
+  const main = document.getElementById('grid');
+
+  // Always keep main visible
+  if (main) main.style.display = 'block';
+
+  // Always keep hero shell visible (for hero overlay - title, stats)
+  if (heroShell) heroShell.style.display = 'flex';
+
+  const filterPanel = document.getElementById('filterPanel');
+  const toggleBtn = document.getElementById('viewToggleBtn');
+
+  if (view === 'grid') {
+    console.log(`📊 Displaying GRID VIEW (${PROJECTS.length} projects available)`);
+    // Show grid, hide carousel
+    if (gridViewShell) {
+      gridViewShell.style.display = 'block';
+      gridViewShell.style.visibility = 'visible';
+      gridViewShell.style.opacity = '1';
+    }
+    if (gridContainer) gridContainer.style.display = 'none'; // Hide carousel container
+
+    // Show filter panel in grid view
+    if (filterPanel) filterPanel.style.display = 'none'; // Keep filter closed by default
+
+    // Update button icon to show ring icon (switch to ring view)
+    if (toggleBtn) toggleBtn.textContent = '◯';
+  } else {
+    console.log(`🎡 Displaying RING VIEW (${PROJECTS.length} projects available)`);
+    // Show carousel, hide grid
+    if (gridViewShell) gridViewShell.style.display = 'none';
+    if (gridContainer) gridContainer.style.display = 'flex'; // Show carousel container
+
+    // Hide filter panel in ring view (but keep toolbar visible)
+    if (filterPanel) filterPanel.style.display = 'none';
+
+    // Update button icon to show grid icon (switch to grid view)
+    if (toggleBtn) toggleBtn.textContent = '☰';
+  }
+
+  // Force re-render with current data
+  console.log('   Calling render()...');
+  render();
+  console.log('   render() completed');
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('viewToggleBtn').addEventListener('click', () => {
+  const nextView = currentView === 'ring' ? 'grid' : 'ring';
+  switchView(nextView);
+});
+
+// ============ INIT ============
+initProjectsData();
+
+</script>
+
+</body>
+</html>
